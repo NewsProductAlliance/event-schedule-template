@@ -1,0 +1,21 @@
+name: CI
+
+# Runs the zero-dependency security tests on every push and PR. This is
+# independent of where the site is deployed (the Cloudflare Pages hosting +
+# deploy pipeline is tracked separately in #7).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Run tests
+        run: node --test

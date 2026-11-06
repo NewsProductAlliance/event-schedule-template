@@ -1,0 +1,75 @@
+// Everything specific to your event lives here. Edit this file, then replace
+// data.json with your program. See README.md for each step.
+window.EVENT_CONFIG = {
+  // Shown in the header, page title, and calendar exports.
+  name: 'Example Conference 2030',
+  programTitle: 'Conference Program',
+  tagline: "Explore this year's full schedule!",
+  dateLabel: '14–16 May',
+
+  // Your organization. The logo links to `url`. Leave `logo` empty to show the name as text.
+  org: { name: 'Example Organization', url: 'https://example.org', logo: 'assets/logo.svg' },
+
+  // One YYYY-MM-DD entry per event day, in order.
+  days: ['2030-05-14', '2030-05-15', '2030-05-16'],
+
+  // The venue's IANA time zone, such as America/Bogota or Europe/Madrid.
+  // "Happening now" and calendar exports use it.
+  timeZone: 'America/New_York',
+
+  // Language used for day and date labels.
+  locale: 'en-US',
+
+  // `address` is used for the map link and calendar invites.
+  venue: {
+    name: 'Example Convention Center',
+    city: 'Springfield, USA',
+    address: '123 Example Street, Springfield, USA',
+  },
+
+  // Optional. Leave `ticketUrl` empty to hide the button.
+  ticketUrl: '',
+  ticketLabel: 'Get your ticket',
+
+  // Optional link to an attendee guide. Leave `url` empty to hide it.
+  guide: { url: '', label: 'Attendee Guide' },
+
+  // Session formats shown as filter chips. Each must match the `Format` value in your data.
+  filters: ['Keynote', 'Interactive Workshop', 'Masterclass', 'Panel', 'Show & Tell', 'Side Events'],
+
+  // Column order for the Grid view. Rooms not listed appear after these.
+  rooms: ['Main Hall', 'Room 201', 'Room 202', 'Room 105', 'Terrace', 'Lobby'],
+
+  // Optional short notes shown on cards, keyed by session title.
+  cardNotes: { 'Lunch Break': 'Lunch is served in the lobby' },
+
+  // Speaker slugs to leave out of the Speakers page, such as 'staff-team'.
+  hiddenSpeakers: [],
+
+  // Optional brand colors. Remove a line to keep the default.
+  theme: {
+    primary: '#418a9e',
+    dark: '#436c6f',
+    light: '#81c0c9',
+    accent: '#dc3b4e',
+    text: '#474747',
+  },
+
+  // Optional. Google Analytics only loads, and the cookie notice only appears,
+  // when you add a GA4 measurement ID such as 'G-XXXXXXXXXX'.
+  analytics: { ga4: '' },
+
+  // Each inner list is a tier, largest logos first. Leave `tiers` and `allies`
+  // empty to hide the footer.
+  sponsors: {
+    title: 'Thank you to our sponsors',
+    tiers: [
+      [
+        { name: 'Sponsor One', logo: 'assets/sponsors/example-1.svg', url: 'https://example.org' },
+        { name: 'Sponsor Two', logo: 'assets/sponsors/example-2.svg', url: 'https://example.org' },
+      ],
+    ],
+    alliesLabel: 'With thanks to our partners',
+    allies: [],
+  },
+};

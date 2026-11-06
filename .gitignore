@@ -1,0 +1,7 @@
+# Never commit tokens
+config.local.js
+.env
+
+# System files
+.DS_Store
+.claude/

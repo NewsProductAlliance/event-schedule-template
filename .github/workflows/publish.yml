@@ -1,0 +1,46 @@
+name: Publish staging → live
+
+# Step 2 of 2 in the content publish flow.
+#
+# After "Bake → staging" and reviewing your staging preview, click "Run workflow"
+# here to go live. This promotes the EXACT reviewed content (data.json + headshots)
+# from the `staging` branch onto `main`; your host then rebuilds from `main`.
+#
+# It does NOT re-bake — so an Airtable edit made after you reviewed staging can't
+# slip onto live. Only the content files are promoted, on top of whatever code is
+# currently on main. Live therefore only ever shows content you reviewed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-live   # one publish at a time
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Promote the reviewed staging content onto main
+        run: |
+          git fetch origin staging || { echo "No staging branch — run 'Bake → staging' first."; exit 1; }
+          if git diff --quiet origin/main origin/staging -- data.json assets/headshots; then
+            echo "Live already matches staging — nothing to publish."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Mirror exactly staging's content files onto current main (handles
+          # added / changed / removed headshots), without re-baking.
+          git rm -r --quiet --ignore-unmatch assets/headshots
+          git checkout origin/staging -- data.json assets/headshots
+          git add -A data.json assets/headshots
+          git commit -m "Publish: promote reviewed Airtable content to live"
+          git push origin main
+          echo "Published to main. Your host will redeploy production."

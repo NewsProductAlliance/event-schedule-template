@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; form-action 'none'">
+<script src="event.config.js"></script>
+<script>
+// Google Analytics only loads when event.config.js sets analytics.ga4.
+(function(){
+  var id=((window.EVENT_CONFIG||{}).analytics||{}).ga4;
+  if(!/^G-[A-Z0-9]+$/.test(id||'')) return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  var ok=false; try{ ok=JSON.parse(localStorage.getItem('event_cookie_consent'))==='granted'; }catch(e){}
+  gtag('consent','default',{analytics_storage:ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',id);
+  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+id;
+  document.head.appendChild(s);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Example Conference 2030 — Sessions & Speakers</title>
+<meta name="description" content="Explore the program for Example Conference 2030.">
+<!-- Social share card: link previews don't run JavaScript, so edit these by hand. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Example Conference 2030 — Sessions & Speakers">
+<meta property="og:description" content="Explore the program for Example Conference 2030.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Example Conference 2030 — Sessions & Speakers">
+<meta name="twitter:description" content="Explore the program for Example Conference 2030.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sky:#81c0c9;--charcoal:#474747;--dark-teal:#436c6f;--red:#dc3b4e;
+  --blue-teal:#418a9e;--white:#fff;--off-white:#f6fafa;
+  --border:rgba(67,108,111,.14);--muted:#7a8f90;
+  --shadow:0 2px 14px rgba(65,138,158,.10);--r:10px;--rpill:999px;
+}
+body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--charcoal);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;height:64px;gap:2rem}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;cursor:pointer}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.lt-news,.lt-alliance{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--charcoal)}
+.lt-product{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--sky)}
+.logo-divider{width:1px;height:28px;background:var(--border);margin:0 1.25rem}
+.logo-event{font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;color:var(--blue-teal);letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none;flex:1;overflow-x:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.84rem;font-weight:500;white-space:nowrap;padding-bottom:2px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;cursor:pointer}
+.nav-links a.active{color:var(--dark-teal);border-bottom-color:var(--sky)}
+.nav-links a:hover:not(.active){color:var(--charcoal)}
+.nav-cta{background:var(--blue-teal)!important;color:var(--white)!important;padding:.42rem 1.1rem!important;border-radius:var(--rpill)!important;font-size:.8rem!important;border-bottom:none!important}
+
+/* LAYOUT */
+.page-wrap{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 5rem}
+
+
+
+.main{flex:1;min-width:0}
+
+/* PAGE HEADER */
+.page-header{margin-bottom:2.25rem;position:relative;overflow:visible}
+.header-eyebrow{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;font-size:.78rem;font-weight:600;color:var(--blue-teal);letter-spacing:.07em;text-transform:uppercase}
+.venue-link{color:inherit;text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:3px}
+.venue-link:hover{color:var(--dark-teal)}
+.eyebrow-dot{flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.page-header h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.6rem);color:var(--charcoal);font-weight:700;line-height:1.05;margin-bottom:.6rem}
+.page-header h1 span{color:var(--dark-teal)}
+.page-header p{color:var(--muted);font-size:.9rem;line-height:1.75}
+.ticket-cta{display:inline-block;margin-top:1.1rem;background:var(--red);color:var(--white)!important;padding:.62rem 1.5rem;border-radius:var(--rpill);font-weight:700;font-size:.9rem;text-decoration:none;transition:background .15s}
+.ticket-cta:hover{background:#c22f43}
+
+
+/* CONTROLS */
+.controls-bar{display:flex;gap:.65rem;align-items:center;margin-bottom:.9rem;flex-wrap:wrap}
+.day-tabs{display:flex;background:var(--white);border:1px solid var(--border);border-radius:var(--rpill);padding:3px;gap:2px;flex-shrink:0}
+.day-tab{padding:.33rem 1rem;border-radius:var(--rpill);font-size:.8rem;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .15s;white-space:nowrap;font-family:'Inter',sans-serif}
+.day-tab.active{background:var(--dark-teal);color:var(--white)}
+.search-wrap{flex:1;min-width:180px;position:relative}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-input{width:100%;padding:.5rem 1rem .5rem 2.2rem;border:1px solid var(--border);border-radius:var(--rpill);background:var(--white);font-family:'Inter',sans-serif;font-size:.84rem;color:var(--charcoal);outline:none;transition:border-color .15s}
+.search-input:focus{border-color:var(--sky)}
+.search-input::placeholder{color:var(--muted)}
+
+/* GRID VIEW — rooms across, time down */
+.view-tabs .day-tab{display:inline-flex;align-items:center;gap:.3rem}
+.grid-day{margin-bottom:2rem}
+.grid-day .day-header{margin-bottom:.8rem}
+.grid-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--white);-webkit-overflow-scrolling:touch}
+.sgrid{display:grid;position:relative}
+.sgrid-corner{grid-row:1;grid-column:1;position:sticky;left:0;z-index:4;background:var(--off-white);border-bottom:1px solid var(--border)}
+.sgrid-room{grid-row:1;padding:.6rem .5rem;font-size:.7rem;font-weight:700;color:var(--dark-teal);text-transform:uppercase;letter-spacing:.04em;text-align:center;background:var(--off-white);border-bottom:1px solid var(--border);border-left:1px solid var(--border)}
+.sgrid-time{grid-column:1;position:sticky;left:0;z-index:3;background:var(--white);font-size:.66rem;font-weight:600;color:var(--muted);padding:.15rem .45rem 0;border-top:1px solid var(--border);white-space:nowrap}
+.sgrid-line{grid-column:2/-1;border-top:1px solid var(--border);pointer-events:none}
+.sgrid-cell{margin:2px;padding:.4rem .5rem;border-radius:8px;background:var(--off-white);border:1px solid var(--border);overflow:hidden;cursor:pointer;font-size:.74rem;line-height:1.3;display:flex;flex-direction:column;gap:.15rem;z-index:1;transition:border-color .15s}
+.sgrid-cell:hover{border-color:var(--blue-teal)}
+.sgrid-cell.is-live{border:2px solid var(--blue-teal)}
+.sgrid-cell .sgrid-title{font-weight:700;color:var(--charcoal);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.sgrid-meta{color:var(--muted);font-size:.66rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgrid-now{grid-column:1/-1;height:2px;background:var(--red);align-self:start;z-index:2;pointer-events:none}
+
+/* FILTER CHIPS */
+.filter-row{display:flex;gap:.4rem;margin-bottom:2rem;overflow-x:auto;padding-bottom:4px;align-items:center;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:.28rem;padding:.3rem .8rem;border-radius:var(--rpill);font-size:.77rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);white-space:nowrap;transition:all .15s;background:var(--white);color:var(--muted);user-select:none;font-family:'Inter',sans-serif}
+.chip.active{background:var(--dark-teal);color:var(--white);border-color:var(--dark-teal)}
+.chip:hover:not(.active){border-color:var(--blue-teal);color:var(--blue-teal)}
+.clear-filter{font-size:.77rem;color:var(--red);font-weight:600;cursor:pointer;white-space:nowrap;margin-left:auto;flex-shrink:0;padding:.3rem .5rem}
+
+/* DAY SECTION */
+.day-section{margin-bottom:3rem}
+.day-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:.9rem;border-bottom:2px solid var(--border)}
+.day-badge{width:46px;height:46px;border-radius:50%;background:var(--dark-teal);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0}
+.day-title{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--charcoal);font-weight:700}
+.day-date{font-size:.84rem;color:var(--muted);margin-top:1px}
+
+/* TIME BLOCKS */
+.time-block{margin-bottom:1.1rem}
+.time-block-header{font-size:1.05rem;font-weight:700;color:var(--blue-teal);margin-bottom:.55rem;letter-spacing:.01em}
+/* Grouped card — concurrent same-room talks (e.g. Show & Tell) collapsed into one */
+.group-card{padding:1rem 1.25rem}
+.group-card .card-top{margin-bottom:.55rem}
+.group-list{display:flex;flex-direction:column}
+.group-item{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem 0;border-top:1px solid var(--border);cursor:pointer}
+.group-item:first-child{border-top:none;padding-top:0}
+.group-item:last-child{padding-bottom:0}
+.group-item:hover .group-item-title{color:var(--blue-teal)}
+.group-item-title{font-family:'Source Serif 4',serif;font-size:1rem;font-weight:700;color:var(--charcoal);line-height:1.3}
+.group-item-sp{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+/* Logistics block row — Break, Coworking, Registrations, Reception, … */
+.block-row{display:flex;align-items:center;gap:.6rem;padding:.72rem 1.1rem;background:rgba(129,192,201,.13);border:1px solid rgba(129,192,201,.28);border-radius:var(--r);color:var(--dark-teal);font-size:.85rem;font-weight:700;transition:all .15s}
+.block-row::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sky);flex-shrink:0}
+.block-row.has-detail{cursor:pointer}
+.block-row.has-detail:hover{background:rgba(129,192,201,.22);border-color:var(--blue-teal)}
+.block-title{letter-spacing:.02em;text-transform:uppercase;font-size:.78rem}
+.block-room{margin-left:auto;font-size:.74rem;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:.28rem}
+.session-note{font-size:.8rem;font-weight:600;color:var(--dark-teal);margin:.1rem 0 .35rem}
+
+.concurrent-grid{display:flex;flex-direction:column;gap:.45rem}
+
+
+/* SESSION CARDS */
+.type-section{margin-bottom:2.5rem}
+.type-section-header{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem;margin-top:.5rem}
+.type-section-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--charcoal);font-weight:700;line-height:1.1}
+.sessions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;margin-top:1.5rem}
+.session-card{background:var(--white);border-radius:var(--r);padding:1.1rem 1.25rem;box-shadow:var(--shadow);border:1px solid var(--border);transition:box-shadow .2s,transform .15s;cursor:pointer}
+.session-card:hover{box-shadow:0 6px 24px rgba(65,138,158,.16);transform:translateY(-1px)}
+.session-card.is-break{background:transparent;box-shadow:none;border:none;padding:.25rem 0;cursor:default}
+.session-card.is-break:hover{transform:none;box-shadow:none}
+.session-card.is-cowork{background:rgba(129,192,201,.06);box-shadow:none;border:1px dashed rgba(129,192,201,.4);padding:.6rem 1rem;cursor:default}
+.session-card.is-cowork:hover{transform:none;box-shadow:none}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.55rem;gap:.5rem}
+.card-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.card-head-row .session-title{margin:0}
+.cowork-hours{font-size:.82rem;color:var(--dark-teal);font-weight:600;margin-top:.35rem}
+.type-chip{display:inline-flex;align-items:center;gap:.22rem;padding:.18rem .58rem;border-radius:var(--rpill);font-size:.67rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-family:'Inter',sans-serif}
+.tc-keynote{background:#e3eff2;color:#2d6678}
+.tc-panel{background:#ddf0ef;color:#2e6466}
+.tc-workshop{background:rgba(65,138,158,.1);color:#2c6a80}
+.tc-masterclass{background:rgba(67,108,111,.1);color:#2e5355}
+.tc-discussion{background:rgba(129,192,201,.15);color:#2d6475}
+.tc-networking{background:rgba(220,59,78,.08);color:#b02b3c}
+.tc-showtell{background:rgba(220,59,78,.1);color:#9c2333}
+.tc-hackathon{background:#ece7f5;color:#6a4ca8}
+.tc-break{background:#f0f0f0;color:#666}
+.tc-lunchpanel{background:#ddf0ef;color:#2e6466}
+.tc-lunchworkshop{background:rgba(65,138,158,.1);color:#2c6a80}
+.tc-cowork{background:rgba(129,192,201,.12);color:var(--muted)}
+
+
+.bookmark-btn{width:26px;height:26px;border:none;background:none;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:5px;transition:color .15s;padding:0}
+.bookmark-btn:hover{color:var(--blue-teal)}
+.bookmark-btn.saved{color:var(--blue-teal)}
+.session-title{font-family:'Source Serif 4',serif;font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:.28rem;line-height:1.35}
+.session-rec{font-size:.70rem;color:var(--muted);margin:.1rem 0 .35rem;display:flex;align-items:center;gap:.35rem}
+.rec-legend{display:flex;align-items:center;gap:.35rem;font-size:.72rem;color:var(--muted);margin:-.35rem 0 1.1rem}
+.rec-legend svg{color:#b02b3c;flex-shrink:0}
+.session-rec.is-rec,.detail-meta-item.is-rec{color:#b02b3c}
+.session-room{font-size:.74rem;color:var(--muted);margin-bottom:.4rem;display:flex;align-items:center;gap:.28rem}
+.session-desc{font-size:.84rem;color:var(--muted);line-height:1.65;margin-bottom:.45rem}
+.session-desc.clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.show-more{font-size:.76rem;color:var(--blue-teal);cursor:pointer;font-weight:600;margin-bottom:.4rem;display:inline-block}
+.speaker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1.5rem;margin-bottom:.5rem;max-width:640px}
+.speaker-row.inline{display:flex;flex-wrap:wrap;gap:.7rem 1.9rem;max-width:none}
+.speaker-row.cols-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+.speaker-pill{display:inline-flex;align-items:center;gap:.55rem;min-width:0}
+.speaker-pill img.avatar,.speaker-pill .avatar{width:36px;height:36px}
+.speaker-pill .avatar{font-size:13px}
+@media (max-width:820px){.speaker-row.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.speaker-row,.speaker-row.cols-3{grid-template-columns:1fr;max-width:none}}
+
+
+/* INLINE PAGE NAV (replaces top nav + sidebar) */
+.page-nav{display:flex;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.nav-pill{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 1.05rem;border-radius:var(--rpill);background:var(--white);border:1.5px solid var(--border);font-family:'Inter',sans-serif;font-size:.83rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+.nav-pill:hover:not(.active){border-color:var(--sky);color:var(--blue-teal)}
+.nav-pill.active{background:var(--dark-teal);color:var(--white);border-color:var(--dark-teal)}
+.nav-pill svg{width:14px;height:14px;flex-shrink:0}
+
+/* IMAGE AVATARS */
+.avatar-img{border-radius:50%;object-fit:cover;display:block}
+img.avatar{width:20px;height:20px}
+img.speaker-avatar-lg{width:44px;height:44px}
+img.speaker-avatar-xl{width:52px;height:52px}
+img.profile-photo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--white);box-shadow:0 4px 16px rgba(65,138,158,.18)}
+
+/* SPEAKER PROFILE VIEW */
+.profile-header{display:flex;gap:1.75rem;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap}
+.profile-photo-fallback{width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:42px;font-weight:700;flex-shrink:0;border:4px solid var(--white);box-shadow:0 4px 16px rgba(65,138,158,.18)}
+.profile-info{flex:1;min-width:240px}
+.profile-name{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--charcoal);font-weight:700;line-height:1.1;margin-bottom:.4rem}
+.profile-title{font-size:1rem;color:var(--charcoal);font-weight:500;margin-bottom:.2rem}
+.profile-org{font-size:.95rem;color:var(--blue-teal);font-weight:600}
+.profile-bio{font-size:.95rem;color:var(--charcoal);line-height:1.8;white-space:pre-line}
+.profile-bio p{margin-bottom:1rem}
+/* Inline links in prose use the brand color (matches the brand), not default link blue */
+.detail-full-desc a,.profile-bio a{color:var(--blue-teal);text-decoration:underline;text-underline-offset:2px}
+.detail-full-desc a:hover,.profile-bio a:hover{color:var(--dark-teal)}
+.session-mini{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:.85rem 1.1rem;margin-bottom:.6rem;cursor:pointer;display:flex;align-items:center;gap:.85rem;transition:all .15s}
+.session-mini:hover{border-color:var(--sky);box-shadow:0 2px 10px rgba(65,138,158,.1);transform:translateY(-1px)}
+.session-mini-info{flex:1;min-width:0}
+.session-mini-title{font-family:'Source Serif 4',serif;font-size:.92rem;font-weight:700;color:var(--charcoal);margin-bottom:.15rem}
+.session-mini-meta{font-size:.74rem;color:var(--muted)}
+.no-sessions{color:var(--muted);font-style:italic;font-size:.88rem}
+
+/* SPEAKER DIRECTORY ENHANCEMENTS */
+.speakers-grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.75rem}
+@media(max-width:500px){.speakers-grid-cards{grid-template-columns:1fr}}
+.speaker-card-grid{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1rem;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:.85rem}
+.speaker-card-grid:hover{border-color:var(--sky);box-shadow:0 4px 14px rgba(65,138,158,.12);transform:translateY(-1px)}
+.speaker-card-info{flex:1;min-width:0}
+.speaker-card-info .name{font-family:'Source Serif 4',serif;font-size:.92rem;font-weight:700;color:var(--charcoal);line-height:1.25;margin-bottom:2px}
+.speaker-card-info .title{font-size:.74rem;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.speaker-card-info .org{font-size:.72rem;color:var(--blue-teal);font-weight:600;margin-top:2px}
+
+.avatar{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:700;color:var(--white);flex-shrink:0}
+.speaker-meta{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.speaker-name{font-size:.82rem;font-weight:700;color:var(--charcoal)}
+.speaker-org{font-size:.72rem;color:var(--muted)}
+.card-footer{display:flex;flex-wrap:wrap;gap:.6rem;font-size:.73rem;color:var(--muted);font-weight:500;border-top:1px solid var(--border);padding-top:.5rem;margin-top:.4rem}
+.footer-item{display:flex;align-items:center;gap:.28rem}
+.break-row{display:flex;align-items:center;gap:.55rem;color:var(--muted);font-size:.74rem;font-weight:500;padding:.15rem 0}
+.break-dash{flex:1;height:1px;background:var(--border)}
+
+/* ── DETAIL VIEW ── */
+.detail-view{animation:fadeUp .25s ease both}
+.detail-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:var(--blue-teal);cursor:pointer;margin-bottom:1.5rem;border:none;background:none;padding:0;font-family:'Inter',sans-serif}
+.detail-back:hover{color:var(--dark-teal)}
+.detail-header{margin-bottom:1.75rem}
+.detail-meta{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0;font-size:.84rem;color:var(--muted);font-weight:500}
+.detail-meta-item{display:flex;align-items:center;gap:.35rem}
+.detail-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--charcoal);font-weight:700;line-height:1.15;margin-top:.6rem}
+.detail-save-row{display:flex;align-items:center;gap:1rem;margin-top:1.25rem;flex-wrap:wrap}
+.btn-save{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.25rem;border-radius:var(--rpill);border:1.5px solid var(--border);background:var(--white);font-family:'Inter',sans-serif;font-size:.84rem;font-weight:600;color:var(--charcoal);cursor:pointer;transition:all .15s}
+.btn-save:hover{border-color:var(--blue-teal);color:var(--blue-teal)}
+.btn-save.saved{background:var(--blue-teal);color:var(--white);border-color:var(--blue-teal)}
+
+.detail-body{display:grid;grid-template-columns:1fr 280px;gap:2rem;align-items:start}
+@media(max-width:768px){.detail-body{grid-template-columns:1fr}}
+.detail-section{margin-bottom:2rem}
+.detail-section-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.detail-full-desc{font-size:.95rem;color:var(--charcoal);line-height:1.8}
+.detail-full-desc p{margin:0 0 .9em}
+.detail-full-desc p:last-child{margin-bottom:0}
+
+/* SPEAKER CARDS IN DETAIL */
+.speakers-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:500px){.speakers-grid{grid-template-columns:1fr}}
+.speaker-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem;display:flex;align-items:center;gap:.75rem;cursor:pointer;transition:all .15s}
+.speaker-card:hover{border-color:var(--sky);box-shadow:0 2px 10px rgba(65,138,158,.1)}
+.speaker-avatar-lg{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--white);flex-shrink:0}
+.speaker-info .sp-name{font-size:.88rem;font-weight:700;color:var(--charcoal)}
+.speaker-info .sp-title{font-size:.76rem;color:var(--muted);margin-top:1px}
+
+
+/* SIDEBAR CARDS (detail) */
+.detail-sidebar-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:1rem}
+.sidebar-card-label{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.cal-btn{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;border-radius:8px;border:1px solid var(--border);background:var(--off-white);cursor:pointer;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;color:var(--charcoal);width:100%;margin-bottom:.5rem;transition:all .15s;text-decoration:none}
+.cal-btn:hover{border-color:var(--blue-teal);color:var(--blue-teal)}
+.cal-btn:last-child{margin-bottom:0}
+.cal-btn.saved-ics{width:auto;margin:0 0 1.25rem}
+.quick-link{display:flex;align-items:center;gap:.5rem;font-size:.84rem;color:var(--blue-teal);font-weight:500;cursor:pointer;margin-bottom:.5rem;text-decoration:none}
+.quick-link:hover{color:var(--dark-teal)}
+
+/* ── SPEAKERS VIEW ── */
+.speakers-header{margin-bottom:2rem}
+.speakers-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--charcoal);font-weight:700;margin-bottom:.5rem}
+.speakers-header p{color:var(--muted);font-size:.9rem}
+.alpha-section{margin-bottom:2rem}
+.alpha-badge{width:36px;height:36px;border-radius:50%;background:var(--dark-teal);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;margin-bottom:1rem;flex-shrink:0}
+.speakers-list{display:flex;flex-direction:column;gap:.6rem}
+.speaker-row-full{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all .15s}
+.speaker-row-full:hover{border-color:var(--sky);box-shadow:0 2px 10px rgba(65,138,158,.1);transform:translateY(-1px)}
+.speaker-avatar-xl{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--white);flex-shrink:0}
+.sp-row-info{flex:1;min-width:0}
+.sp-row-name{font-family:'Source Serif 4',serif;font-size:1rem;font-weight:700;color:var(--charcoal)}
+.sp-row-sessions{font-size:.78rem;color:var(--blue-teal);font-weight:500;margin-top:2px}
+.sp-row-sessions span{cursor:pointer}
+.sp-session-pill{display:inline-flex;align-items:center;gap:.3rem;background:rgba(65,138,158,.08);border:1px solid rgba(65,138,158,.2);border-radius:var(--rpill);padding:.15rem .5rem;font-size:.72rem;font-weight:600;color:var(--blue-teal);margin-right:.3rem;margin-top:.3rem;cursor:pointer;transition:background .15s}
+.sp-session-pill:hover{background:rgba(65,138,158,.16)}
+
+/* ── EMPTY / UTILS ── */
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--muted)}
+.empty-state h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--charcoal);margin-bottom:.5rem}
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;background:var(--charcoal);color:var(--white);font-size:.9rem;line-height:1.5;box-shadow:0 -2px 14px rgba(0,0,0,.15)}
+.cookie-bar button{flex-shrink:0;padding:.6rem 1.3rem;border:0;border-radius:4px;background:var(--sky);color:var(--charcoal);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer}
+.cookie-bar button:hover{background:var(--white)}
+@media(max-width:600px){.cookie-bar{flex-direction:column;align-items:stretch;text-align:left;padding:1rem}}
+@media(max-width:600px){.day-tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.day-tabs::-webkit-scrollbar{display:none}.day-tab{flex-shrink:0}.page-header>svg{right:0!important}}
+.past-toggle{display:block;width:100%;margin:0 0 1.1rem;padding:.6rem .85rem;background:var(--white);border:1px dashed var(--border);border-radius:var(--r);color:var(--blue-teal);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-align:center}
+.past-toggle:hover{border-color:var(--blue-teal)}
+.now-badge{display:inline-block;margin-left:.5rem;padding:.1rem .45rem;border-radius:999px;background:var(--blue-teal);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.saved-note{font-size:.8rem;color:var(--muted);background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .85rem;margin-bottom:1.25rem;line-height:1.5}
+.molecule-deco{position:absolute;right:-20px;top:-10px;opacity:.5;pointer-events:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  
+  nav{padding:0 1rem;gap:1rem}
+  .logo-divider,.logo-event{display:none}
+  .page-wrap{padding:1.5rem 1rem 3rem}
+  .page-nav{flex-wrap:nowrap;overflow-x:auto;gap:.4rem;scrollbar-width:none}
+  .page-nav::-webkit-scrollbar{display:none}
+  .nav-pill{padding:.5rem .85rem;font-size:.8rem;flex-shrink:0}
+  .nav-pill svg{width:13px;height:13px}
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.time-block{animation:fadeUp .25s ease both}
+.time-block:nth-child(1){animation-delay:.03s}.time-block:nth-child(2){animation-delay:.06s}
+.time-block:nth-child(3){animation-delay:.09s}.time-block:nth-child(4){animation-delay:.12s}
+.time-block:nth-child(5){animation-delay:.15s}.time-block:nth-child(6){animation-delay:.18s}
+.time-block:nth-child(7){animation-delay:.21s}.time-block:nth-child(8){animation-delay:.24s}
+.time-block:nth-child(9){animation-delay:.27s}.time-block:nth-child(10){animation-delay:.3s}
+
+.sponsors{background:var(--white);padding:2rem 1.5rem 2.5rem;text-align:center;border-top:1px solid var(--border)}
+.sponsors-title{font-family:'Inter',sans-serif;font-size:clamp(1rem,2vw,1.2rem);font-weight:500;color:var(--charcoal);margin:0 0 1.5rem;letter-spacing:.01em}
+.sponsor-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem 1.6rem;max-width:820px;margin:0 auto 1.5rem}
+.sponsor-row img{width:auto;height:auto;object-fit:contain;display:block}
+.tier-1 img{max-height:44px;max-width:none}
+.tier-2 img{max-height:34px;max-width:110px}
+.tier-3 img{max-height:33px;max-width:110px}
+.sponsors-allies{margin-top:1rem;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1.2rem}
+.allies-label{font-family:'Inter',sans-serif;font-size:.82rem;color:var(--charcoal)}
+.allies-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1.3rem}
+.allies-row img{width:auto;height:auto;max-height:28px;max-width:105px;object-fit:contain;display:block}
+@media (max-width:600px){
+  .sponsors{padding:1.75rem 1rem 2rem}
+  .sponsor-row{gap:.9rem 1.2rem;margin-bottom:1.2rem}
+  .tier-1 img{max-height:36px;max-width:none}
+  .tier-2 img,.tier-3 img{max-height:30px;max-width:95px}
+  .allies-row img{max-height:24px;max-width:90px}
+}
+@media print{
+  nav,.sidebar,.controls-bar,.filter-row,.session-card .save-area,.detail-save-row,.detail-sidebar-card{display:none!important}
+  .page-wrap{padding:0}.session-card{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" id="nav-logo"></a>
+</nav>
+
+<div class="page-wrap">
+  
+  <main class="main" id="main-view"></main>
+</div>
+
+<footer class="sponsors" id="sponsors"></footer>
+
+<script>
+/* ─── EVENT CONFIG (see event.config.js) ─── */
+const CONFIG = window.EVENT_CONFIG || {};
+const EVENT_NAME = CONFIG.name || 'Event';
+const EVENT_SLUG = EVENT_NAME.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'event';
+const LOCALE = CONFIG.locale || 'en-US';
+const TIME_ZONE = CONFIG.timeZone || 'UTC';
+const VENUE_INFO = CONFIG.venue || {};
+
+/* ─── DATA ─── */
+let SPEAKERS = {};
+const SP_MAP = {};
+
+// Helper to look up a speaker by either slug or legacy short key
+function SP(key){
+  if (!key) return null;
+  if (SPEAKERS[key]) return SPEAKERS[key];
+  const slug = SP_MAP[key];
+  return slug ? SPEAKERS[slug] : null;
+}
+// Get the slug from any key
+function spSlug(key){
+  return SPEAKERS[key] ? key : (SP_MAP[key] || key);
+}
+
+const TC={Keynote:"tc-keynote",Panel:"tc-panel","Interactive Workshop":"tc-workshop",Masterclass:"tc-masterclass","Group Discussion":"tc-discussion","Show & Tell":"tc-showtell",Break:"tc-break","Coworking Space":"tc-cowork",Coworking:"tc-cowork","Side Events":"tc-showtell",Hackathon:"tc-hackathon",Lunch:"tc-break"};
+let S = [];
+
+/* ─── STATE ─── */
+// Fail-safe localStorage reader: a corrupt/tampered value must never blank the page.
+function readLS(key, fallback){
+  try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }
+  catch { localStorage.removeItem(key); return fallback; } // self-heal on next write
+}
+let saved = new Set(readLS('event_saved', []));
+let viewMode = readLS('event_view', 'list')==='grid' ? 'grid' : 'list';
+let activeDay='all', activeType='All', searchQ='', showSavedOnly=false, dayAuto=true, showPast=false;
+let currentView='schedule';
+
+
+/* ─── ESCAPING / URL SAFETY ─── */
+// HTML-escape a value for safe interpolation.
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// Return the URL only if it's http(s); '' otherwise. assumeHttps adds a scheme to bare input.
+function httpUrl(u, assumeHttps){
+  let s=String(u==null?'':u).trim();
+  if(!s) return '';
+  if(assumeHttps && !/^https?:\/\//i.test(s)) s='https://'+s;
+  try{ const x=new URL(s); return (x.protocol==='http:'||x.protocol==='https:') ? x.href : ''; }
+  catch{ return ''; }
+}
+// Display text for a link: drop the scheme (and any trailing slash) so a URL reads
+// as "example.com", not "https://example.com/". The href still uses the full URL.
+function prettyUrl(u){ return String(u==null?'':u).replace(/^https?:\/\//i,'').replace(/\/+$/,''); }
+// Render an untrusted description: escape everything, turn bare http(s) URLs into
+// safe links, and split into paragraphs. Non-http(s) schemes are never linked.
+// Any run of newlines becomes one paragraph break, so uneven author spacing
+// (single vs double Enter in Airtable) renders with one consistent gap.
+function descHTML(text){
+  const s=String(text==null?'':text);
+  let out='',last=0,m;
+  const re=/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|https?:\/\/[^\s<]+/g;   // [label](url) or a bare URL
+  while((m=re.exec(s))){
+    out+=esc(s.slice(last,m.index));
+    if(m[1]){
+      const url=httpUrl(m[2]), label=m[1].replace(/\\(.)/g,'$1');   // drop markdown backslash-escapes in the label
+      out+=url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : esc(m[0]);
+      last=m.index+m[0].length;
+      continue;
+    }
+    const raw=m[0].replace(/[.,;:!?)\]]+$/,'');        // don't swallow trailing punctuation
+    const url=httpUrl(raw);
+    out+=url
+      ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(prettyUrl(raw))}</a>${esc(m[0].slice(raw.length))}`
+      : esc(m[0]);
+    last=m.index+m[0].length;
+  }
+  out+=esc(s.slice(last));
+  return out
+    .replace(/\r\n?/g,'\n')
+    .split(/\n+/)
+    .map(p=>p.trim())
+    .filter(Boolean)
+    .map(p=>`<p>${p}</p>`)
+    .join('');
+}
+// Resolve an image URL (a baked same-origin path like assets/… or an absolute
+// URL) against the page origin; allow only http(s) so javascript:/data: can't
+// sneak into a src attribute.
+function imgUrl(u){
+  const s=String(u==null?'':u).trim();
+  if(!s) return '';
+  try{ const x=new URL(s, document.baseURI); return (x.protocol==='http:'||x.protocol==='https:') ? x.href : ''; }
+  catch{ return ''; }
+}
+
+/* ─── AVATAR HELPER ─── */
+function avatarFail(img){
+  const cls = img.className;
+  const bg = img.dataset.bg;
+  const i = img.dataset.i;
+  const isProfile = cls.includes('profile-photo');
+  const fallbackCls = isProfile ? 'profile-photo-fallback' : cls.replace('avatar-img','').replace('profile-photo','').trim();
+  const div = document.createElement('div');
+  div.className = fallbackCls;
+  div.style.background = bg;
+  div.textContent = i;
+  img.replaceWith(div);
+}
+function avatarHTML(p, size){
+  if(!p) return '';
+  let cls;
+  if(size==='lg') cls='speaker-avatar-lg avatar-img';
+  else if(size==='xl') cls='speaker-avatar-xl avatar-img';
+  else if(size==='profile') cls='profile-photo';
+  else cls='avatar avatar-img';
+  const src=imgUrl(p.p);
+  if(src){
+    return `<img class="${cls}" src="${esc(src)}" data-bg="${esc(p.bg)}" data-i="${esc(p.i)}" alt="${esc(p.n)}" onerror="avatarFail(this)" referrerpolicy="no-referrer">`;
+  }
+  if(size==='profile') return `<div class="profile-photo-fallback" style="background:${esc(p.bg)}">${esc(p.i)}</div>`;
+  const fbCls = size==='lg'?'speaker-avatar-lg':size==='xl'?'speaker-avatar-xl':'avatar';
+  return `<div class="${fbCls}" style="background:${esc(p.bg)}">${esc(p.i)}</div>`;
+}
+
+function persist(){
+  localStorage.setItem('event_saved', JSON.stringify([...saved]));
+}
+
+/* ─── ANALYTICS (GA4) ─── */
+function track(name, params){
+  try{ if(typeof gtag==='function') gtag('event', name, params||{}); }catch(e){}
+}
+function sessionParams(s){ return s ? {session_id:s.id, session_title:s.title, session_type:s.type||''} : {}; }
+function trackCal(id, method){ track('add_to_calendar', Object.assign({method}, sessionParams(S.find(x=>x.id===id)))); }
+
+function showCookieBar(){
+  if(typeof gtag!=='function' || readLS('event_cookie_consent', null)==='granted' || document.getElementById('cookie-bar')) return;
+  const bar=document.createElement('div');
+  bar.id='cookie-bar'; bar.className='cookie-bar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Cookie notice');
+  bar.innerHTML='<span>By using this website, you agree to our use of cookies. We use cookies to provide you with a great experience and to help our website run effectively.</span><button type="button" onclick="acceptCookies()">Accept</button>';
+  document.body.appendChild(bar);
+}
+function acceptCookies(){
+  try{ localStorage.setItem('event_cookie_consent', JSON.stringify('granted')); }catch(e){}
+  try{ if(typeof gtag==='function') gtag('consent','update',{analytics_storage:'granted'}); }catch(e){}
+  const bar=document.getElementById('cookie-bar'); if(bar) bar.remove();
+}
+
+/* ─── ROUTING ─── */
+function navigate(view, id, fromRoute){
+  currentView = view;
+  // Highlight nav: 'speaker' (singular profile) still belongs to Speakers nav item
+  const navMap = {schedule:'schedule', speakers:'speakers', speaker:'speakers', session:'schedule'};
+  ['schedule','speakers'].forEach(v=>{
+    const el=document.getElementById('nav-'+v);
+    if(el) el.classList.toggle('active', navMap[view]===v);
+  });
+  if(view==='schedule') renderScheduleView();
+  else if(view==='speakers') renderSpeakersView();
+  else if(view==='speaker') renderSpeakerView(id);
+  else if(view==='session') renderDetailView(id);
+  window.scrollTo(0,0);
+  syncHash(view, id, fromRoute);
+}
+
+/* ─── URL ROUTING — shareable deep links (#/session/<id>, #/speaker/<slug>) so
+   each session/speaker has its own URL and the browser Back button returns to
+   the list. Schedule is the clean root (no hash). ─── */
+// Session URLs use a readable title slug (falling back to the record id); the
+// speaker key is already a readable slug. navigate() still uses the record id
+// internally, so a session's link stays valid even if two titles were to clash.
+// Session URLs carry a readable title slug PLUS the stable Airtable record id
+// (…/audience-relationships-…-recWPfhnmED4CP38o). We resolve by the id, so a
+// shared link never breaks even if the title (and thus the slug) changes later; a
+// stale slug is canonicalized in place (replaceState, no history entry). Speakers
+// key by their name slug. navigate() always uses the record id internally.
+function sessionSlug(s){ return (s && slugify(s.title)) || (s && s.id) || ''; }
+function hashFor(view, id){
+  if(view==='session' && id){ const s=S.find(x=>x.id===id); return '#/session/'+encodeURIComponent(s?sessionSlug(s)+'-'+id:id); }
+  if(view==='speaker' && id) return '#/speaker/'+encodeURIComponent(id);
+  if(view==='speakers') return '#/speakers';
+  return '';
+}
+let _syncingHash=false;
+function syncHash(view, id, fromRoute){
+  const h=hashFor(view, id), cur=location.hash||'';
+  if(cur===(h||'')) return;
+  if(!h){ history.replaceState(null,'',location.pathname+location.search); return; }
+  if(fromRoute){ history.replaceState(null,'',h); return; }   // canonicalize a stale slug — no new history entry
+  _syncingHash=true; location.hash=h;                          // fresh navigation — push so the Back button works
+}
+function routeFromHash(){
+  const raw=(location.hash||'').replace(/^#\/?/,'');
+  const i=raw.indexOf('/');
+  const seg=i<0?raw:raw.slice(0,i);
+  const val=i<0?'':decodeURIComponent(raw.slice(i+1));
+  if(seg==='session' && val){
+    const m=val.match(/(rec[A-Za-z0-9]{14,})$/);   // trailing Airtable record id → resolve by id
+    const s=(m && S.find(x=>x.id===m[1])) || S.find(x=>sessionSlug(x)===val) || S.find(x=>x.id===val);
+    if(s){ navigate('session', s.id, true); return; }
+  }
+  if(seg==='speaker' && val && SPEAKERS[val]){ navigate('speaker', val, true); return; }
+  if(seg==='speakers'){ navigate('speakers', undefined, true); return; }
+  navigate('schedule', undefined, true);
+}
+window.addEventListener('hashchange', function(){ if(_syncingHash){ _syncingHash=false; return; } routeFromHash(); });
+
+/* ─── BOOKMARK ─── */
+function toggleSave(id, e){
+  if(e) e.stopPropagation();
+  saved.has(id)?saved.delete(id):saved.add(id);
+  persist();
+  track(saved.has(id)?'save_session':'unsave_session', sessionParams(S.find(x=>x.id===id)));
+  // Update the bookmark button(s) for this session
+  document.querySelectorAll(`[data-save="${id}"]`).forEach(btn=>{
+    const isSaved=saved.has(id);
+    btn.classList.toggle('saved',isSaved);
+    btn.innerHTML=bookmarkSVG(isSaved);
+  });
+  if(showSavedOnly) renderScheduleContent();
+}
+function toggleSavedView(){
+  showSavedOnly = !showSavedOnly;
+  const np = document.getElementById('np-saved');
+  if (np) np.classList.toggle('active', showSavedOnly);
+  if (currentView !== 'schedule') { navigate('schedule'); return; }
+  renderScheduleContent();
+}
+function bookmarkSVG(filled){
+  return filled
+    ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>'
+    :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>';
+}
+
+/* ─── SCHEDULE VIEW ─── */
+/* ─── SCHEDULE: day / time / calendar helpers ─── */
+const DATES=Object.fromEntries((CONFIG.days||[]).map((d,i)=>[i+1,d]));
+// The venue clock: date + minutes since midnight in the event's time zone, whatever the visitor's time zone.
+function venueClock(now){
+  try{
+    const p={};
+    new Intl.DateTimeFormat('en-US',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+      .formatToParts(now).forEach(x=>{ p[x.type]=x.value; });
+    return { ymd:`${p.year}-${p.month}-${p.day}`, min:(parseInt(p.hour)%24)*60+parseInt(p.minute) };
+  }catch(e){ return null; }
+}
+// During the event, open on today's day (venue time) instead of "All days".
+function eventDayFor(now){
+  const c=venueClock(now); if(!c) return 'all';
+  const d=Object.keys(DATES).find(k=>DATES[k]===c.ymd);
+  return d||'all';
+}
+activeDay=eventDayFor(new Date());
+// A time slot (groupTime key "9:00|AM|10:15 AM") is over once its end time has passed.
+// Slots without an end count as an hour long.
+function slotEnded(key, nowMin){
+  const [time,ampm,end]=String(key||'').split('|');
+  if(!time) return false;
+  const endMin = end ? timeToMinutes(...end.split(' ')) : timeToMinutes(time,ampm)+60;
+  return endMin<=nowMin;
+}
+function slotLive(key, nowMin){
+  const [time,ampm]=String(key||'').split('|');
+  return !!time && timeToMinutes(time,ampm)<=nowMin && !slotEnded(key,nowMin);
+}
+// What the schedule shows depends on the clock only through this key.
+let lastClockKey='';
+function clockKey(){
+  const c=venueClock(new Date()); if(!c) return '';
+  const today=eventDayFor(new Date());
+  const ended=S.filter(s=>String(s.day)===today && slotEnded(`${s.time}|${s.ampm}|${s.end}`,c.min)).length;
+  const live=S.filter(s=>String(s.day)===today && slotLive(`${s.time}|${s.ampm}|${s.end}`,c.min)).length;
+  return `${today}|${ended}|${live}`;
+}
+// Where the coworking card goes among a day's time slots: after the last slot that
+// starts by the time coworking (next) opens. Today, a range that already closed
+// doesn't count, so the card never sits under a slot when the space is shut; once
+// it has closed for the day the card goes last. Returns the slot index to follow (-1 = top).
+function coworkSlotIndex(keys, ranges, nowMin){
+  if(!keys.length || !ranges.length) return -1;
+  const open = nowMin==null ? ranges[0] : ranges.find(r=>r.end>nowMin);
+  if(!open) return keys.length-1;
+  let idx=-1;
+  keys.forEach((k,i)=>{ const [t,a]=k.split('|'); if(t && timeToMinutes(t,a)<=open.min) idx=i; });
+  return idx;
+}
+function eventEyebrow(){
+  const venue=VENUE_INFO.name?`<a class="venue-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(VENUE)}" target="_blank" rel="noopener noreferrer">${esc(VENUE_INFO.name)}</a>${VENUE_INFO.city?`, ${esc(VENUE_INFO.city)}`:''}`:'';
+  return [esc(EVENT_NAME), esc(CONFIG.dateLabel||''), venue].filter(Boolean).join(' · ');
+}
+function ticketLink(){
+  const u=httpUrl(CONFIG.ticketUrl||'');
+  return u?`<a class="ticket-cta" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(CONFIG.ticketLabel||'Get your ticket')}</a>`:'';
+}
+function guideLink(){
+  const g=CONFIG.guide||{}, u=imgUrl(g.url||'');   // resolves relative links like guide.html too
+  return u?`<a class="nav-pill" href="${esc(u)}" style="text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg>${esc(g.label||'Attendee Guide')}</a>`:'';
+}
+function sponsorLogo(x){
+  const src=imgUrl(x.logo||''); if(!src) return '';
+  const img=`<img src="${esc(src)}" alt="${esc(x.name)}" loading="lazy">`, u=httpUrl(x.url||'');
+  return u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${img}</a>`:img;
+}
+function renderSponsors(){
+  const el=document.getElementById('sponsors'), sp=CONFIG.sponsors||{};
+  const tiers=(sp.tiers||[]).filter(t=>t&&t.length), allies=sp.allies||[];
+  if(!tiers.length&&!allies.length){ el.remove(); return; }
+  el.innerHTML=`<h2 class="sponsors-title">${esc(sp.title||'Thank you to our sponsors')}</h2>`+
+    tiers.map((t,i)=>`<div class="sponsor-row tier-${Math.min(i+1,3)}">${t.map(sponsorLogo).join('')}</div>`).join('')+
+    (allies.length?`<div class="sponsors-allies"><span class="allies-label">${esc(sp.alliesLabel||'With thanks to')}</span><div class="allies-row">${allies.map(sponsorLogo).join('')}</div></div>`:'');
+}
+function applyBranding(){
+  const css={primary:'--blue-teal',dark:'--dark-teal',light:'--sky',accent:'--red',text:'--charcoal'}, t=CONFIG.theme||{};
+  Object.keys(css).forEach(k=>{ if(t[k]) document.documentElement.style.setProperty(css[k],t[k]); });
+  const org=CONFIG.org||{}, a=document.getElementById('nav-logo'), u=httpUrl(org.url||''), logo=imgUrl(org.logo||'');
+  if(u) a.href=u;
+  a.setAttribute('aria-label',org.name||EVENT_NAME);
+  a.innerHTML=logo?`<img src="${esc(logo)}" alt="${esc(org.name||EVENT_NAME)}" style="height:36px;width:auto;display:block">`:esc(org.name||EVENT_NAME);
+  document.title=`${EVENT_NAME} — Sessions & Speakers`;
+}
+function togglePast(){ showPast=!showPast; renderScheduleContent(); }
+// Day names and labels come from the dates in event.config.js.
+function dayLabels(ymd, locale){
+  const d=new Date(`${ymd}T12:00:00Z`);
+  const f=o=>new Intl.DateTimeFormat(locale,{timeZone:'UTC',...o}).format(d);
+  const name=f({weekday:'long'});
+  return { name:name[0].toLocaleUpperCase(locale)+name.slice(1), date:f({month:'long',day:'numeric',year:'numeric'}), short:f({weekday:'short',month:'short',day:'numeric'}).replace(',','') };
+}
+const DAY_META=Object.keys(DATES).map(k=>({day:Number(k),ymd:DATES[k],...dayLabels(DATES[k],LOCALE)}));
+const DAY_SHORT=Object.fromEntries(DAY_META.map(d=>[d.day,d.short]));
+// "Thu Oct 22 · 1:30 PM – 2:30 PM" — the day + time line shown under a speaker's sessions.
+function sessionWhen(s){
+  const parts=[];
+  if(DAY_SHORT[s.day]) parts.push(DAY_SHORT[s.day]);
+  if(s.time) parts.push(`${s.time} ${s.ampm}${s.end?` – ${s.end}`:''}`);
+  else if(s.timeText) parts.push(s.timeText);
+  return parts.join(' · ');
+}
+function parseDay(val){
+  const s=String(val==null?'':val).toLowerCase().trim();
+  const hit=DAY_META.find(d=>s.includes(d.ymd)) || DAY_META.find(d=>s.includes(d.name.toLowerCase().slice(0,3)));
+  if(hit) return hit.day;
+  const n=parseInt(s); return isNaN(n)?0:n;
+}
+// "09:00 AM - 10:15 AM" → {time:'9:00', ampm:'AM', end:'10:15 AM'}
+function parseTimeRange(str){
+  const c=String(str==null?'':str).toLowerCase().replace(/\s+/g,' ').trim();
+  const m=c.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)/);
+  if(m){
+    let sH=parseInt(m[1]), sM=parseInt(m[2]||'0'), sA=m[3];
+    let eH=parseInt(m[4]), eM=parseInt(m[5]||'0'), eA=m[6];
+    if(!sA) sA=(eA==='pm'&&sH>eH&&sH>=10)?'am':eA;
+    return { time:`${sH}:${String(sM).padStart(2,'0')}`, ampm:sA.toUpperCase(), end:`${eH}:${String(eM).padStart(2,'0')} ${eA.toUpperCase()}` };
+  }
+  const one=c.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/);   // single time, no range (e.g. "1:00 PM")
+  if(one) return { time:`${parseInt(one[1])}:${String(parseInt(one[2]||'0')).padStart(2,'0')}`, ampm:one[3].toUpperCase(), end:'' };
+  return null;
+}
+function timeToMinutes(time, ampm){
+  if(!time) return 0;
+  const [h,m]=time.split(':').map(Number); let H=h;
+  if(ampm==='PM'&&H!==12) H+=12;
+  if(ampm==='AM'&&H===12) H=0;
+  return H*60+(m||0);
+}
+function toGCal(day, time, ampm){
+  const date=(DATES[day]||DATES[1]).replace(/-/g,'');
+  const mins=timeToMinutes(time, ampm);
+  return `${date}T${String(Math.floor(mins/60)).padStart(2,'0')}${String(mins%60).padStart(2,'0')}00`;
+}
+function endToGCal(end, day){
+  const m=String(end==null?'':end).trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  return m ? toGCal(day, `${m[1]}:${m[2]}`, m[3].toUpperCase()) : toGCal(day,'12:00','PM');
+}
+const VENUE=VENUE_INFO.address||VENUE_INFO.name||'';   // room numbers don't geocode; use the street address, room goes in the notes
+function roomLabel(r){ r=String(r||'').trim(); return /^\d+$/.test(r) ? `Room ${r}` : r; }   // prefix "Room" only for bare numbers (not named rooms)
+function calDetails(s){ return (s.room?roomLabel(s.room)+'\n\n':'')+(s.desc||''); }
+function googleCalUrl(s){
+  const p=new URLSearchParams({action:'TEMPLATE', text:s.title, dates:`${toGCal(s.day,s.time,s.ampm)}/${endToGCal(s.end,s.day)}`, details:calDetails(s), location:VENUE});
+  return 'https://calendar.google.com/calendar/render?'+p;
+}
+// One VCALENDAR holding a VEVENT per session (untimed sessions are skipped).
+function buildICS(list){
+  const esc2=t=>String(t==null?'':t).replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//${EVENT_NAME}//Schedule//EN`,'CALSCALE:GREGORIAN'];
+  list.filter(s=>s&&s.time&&s.day).forEach(s=>lines.push('BEGIN:VEVENT',
+    `UID:${EVENT_SLUG}-${s.id}@event-schedule`,`DTSTAMP:${stamp}`,
+    `DTSTART:${toGCal(s.day,s.time,s.ampm)}`,`DTEND:${endToGCal(s.end,s.day)}`,
+    `SUMMARY:${esc2(s.title)}`,`DESCRIPTION:${esc2(calDetails(s))}`,`LOCATION:${esc2(VENUE)}`,'END:VEVENT'));
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+function saveICS(ics, filename){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+function downloadICS(id){
+  const s=S.find(x=>x.id===id); if(!s) return;
+  saveICS(buildICS([s]), `${EVENT_SLUG}-${s.id}.ics`);
+  trackCal(id, 'ics');
+}
+function downloadSavedICS(){
+  const list=S.filter(s=>saved.has(s.id)&&s.time&&s.day); if(!list.length) return;
+  saveICS(buildICS(list), `${EVENT_SLUG}-my-sessions.ics`);
+  track('add_to_calendar', {method:'ics_all_saved', session_count:list.length});
+}
+// Group same-time sessions (concurrent) under one time block. Input is pre-sorted.
+function groupTime(arr){
+  const m=new Map();
+  arr.forEach(s=>{ const k=`${s.time}|${s.ampm}|${s.end}`; if(!m.has(k)) m.set(k,[]); m.get(k).push(s); });  // group by start+end range
+  return m;
+}
+const ROOM_SVG='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+const CLOCK_SVG='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
+
+function renderScheduleView(){
+  document.getElementById('main-view').innerHTML=`
+    <header class="page-header">
+      <svg style="position:absolute;right:-20px;top:-10px;opacity:.5;pointer-events:none" width="120" height="100" viewBox="0 0 120 100" fill="none">
+        <circle cx="90" cy="18" r="14" fill="#81c0c9" opacity=".18"/>
+        <circle cx="60" cy="50" r="10" fill="#418a9e" opacity=".18"/>
+        <circle cx="105" cy="60" r="8"  fill="#436c6f" opacity=".15"/>
+        <circle cx="75"  cy="80" r="6"  fill="#81c0c9" opacity=".12"/>
+        <line x1="90" y1="18" x2="60" y2="50" stroke="#81c0c9" stroke-width="1.5" opacity=".25"/>
+        <line x1="90" y1="18" x2="105" y2="60" stroke="#418a9e" stroke-width="1.5" opacity=".25"/>
+        <line x1="60" y1="50" x2="75" y2="80" stroke="#436c6f" stroke-width="1.5" opacity=".2"/>
+        <line x1="105" y1="60" x2="75" y2="80" stroke="#81c0c9" stroke-width="1.5" opacity=".2"/>
+      </svg>
+      <div class="header-eyebrow"><div class="eyebrow-dot"></div><span>${eventEyebrow()}</span></div>
+      <h1>${esc(CONFIG.programTitle||'Program')}</h1>
+      <p>${esc(CONFIG.tagline||'')}</p>
+      ${ticketLink()}
+      <nav class="page-nav">
+        <button class="nav-pill active" onclick="navigate('schedule')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Sessions
+        </button>
+        <button class="nav-pill" onclick="navigate('speakers')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Speakers
+        </button>
+        ${guideLink()}
+        <button class="nav-pill ${showSavedOnly?'active':''}" id="np-saved" onclick="toggleSavedView()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+          My saved
+        </button>
+      </nav>
+    </header>
+    <div class="controls-bar">
+      <div class="day-tabs">
+        <button class="day-tab ${activeDay==='all'?'active':''}" onclick="setDay('all')">All days</button>
+        ${DAY_META.map(d=>`<button class="day-tab ${activeDay===String(d.day)?'active':''}" onclick="setDay('${d.day}')">${esc(d.short)}</button>`).join('')}
+      </div>
+      <div class="search-wrap">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Search sessions, speakers, rooms…" value="${esc(searchQ)}" oninput="setSearch(this.value)">
+      </div>
+      <div class="day-tabs view-tabs" role="group" aria-label="Layout">
+        <button class="day-tab ${viewMode==='list'?'active':''}" onclick="setView('list')" aria-pressed="${viewMode==='list'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>List</button>
+        <button class="day-tab ${viewMode==='grid'?'active':''}" onclick="setView('grid')" aria-pressed="${viewMode==='grid'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Grid</button>
+      </div>
+    </div>
+    <div class="filter-row" id="filter-row">
+      ${['All',...(CONFIG.filters||[])].map(t=>
+        `<button class="chip${activeType===t?' active':''}" data-type="${esc(t)}" onclick="setType(this.dataset.type)">${esc(t)}</button>`
+      ).join('')}
+      <span class="clear-filter" id="clear-filter" style="display:${activeType!=='All'?'inline':'none'}" onclick="setType('All')">Clear filter</span>
+    </div>
+    ${S.some(s=>s.rec==='yes')?`<p class="rec-legend">${REC_SVG}denotes sessions that will be recorded</p>`:''}
+    <div id="schedule-content"></div>`;
+  renderScheduleContent();
+}
+
+function setView(v){
+  viewMode = v==='grid' ? 'grid' : 'list';
+  try{ localStorage.setItem('event_view', JSON.stringify(viewMode)); }catch(e){}
+  renderScheduleView(); track('view_mode', {mode:viewMode});
+}
+// A grid cell holding several talks (e.g. Show & Tell) opens them as a filtered list.
+function openGridGroup(type){ viewMode='list'; activeType=type||'All'; renderScheduleView(); window.scrollTo(0,0); }
+function setDay(d){ activeDay=d; dayAuto=false; renderScheduleView(); track('filter_day', {day:d}); }
+function setType(t){ activeType=t; renderScheduleView(); track('filter_type', {session_type:t}); }
+let _searchTimer;
+function setSearch(v){
+  searchQ=v; renderScheduleContent();
+  clearTimeout(_searchTimer);
+  const q=String(v||'').trim();
+  if(q.length>=3) _searchTimer=setTimeout(()=>track('search', {search_term:q}), 1200);   // once typing pauses, not per keystroke
+}
+
+function filterSessions(){
+  return S.filter(s=>{
+    if(showSavedOnly && !saved.has(s.id)) return false;
+    if(activeType!=='All' && s.type!==activeType) return false;
+    if(activeDay!=='all' && s.day!==parseInt(activeDay)) return false;
+    if(searchQ){
+      const q=searchQ.toLowerCase().trim();
+      const spn=s.sp.map(k=>{const p=SP(k);return p?(p.n+' '+p.o).toLowerCase():'';}).join(' ');
+      if(q && !s.title.toLowerCase().includes(q)&&!spn.includes(q)&&!(s.room||'').toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+// A speaker pill: avatar + name, and the org underneath when we have it.
+function speakerPill(k){
+  const p=SP(k); if(!p) return '';
+  const meta = p.o
+    ? `<span class="speaker-meta"><span class="speaker-name">${esc(p.n)}</span><span class="speaker-org">${esc(p.o)}</span></span>`
+    : `<span class="speaker-name">${esc(p.n)}</span>`;
+  return `<span class="speaker-pill">${avatarHTML(p)}${meta}</span>`;   // no own click — the whole card navigates to the session
+}
+// Recording status from the Airtable `Recording` field: 'yes', 'no', or '' (not set yet → show nothing).
+function recState(v){
+  const x=(v==null?'':String(v)).trim().toLowerCase();
+  if(['yes','true','recorded','will be recorded'].includes(x)) return 'yes';
+  if(['no','false','not recorded'].includes(x)) return 'no';
+  return '';
+}
+const REC_SVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>';
+// Only the recorded sessions are labelled — most aren't, so flagging those would
+// be noise. The legend above the schedule explains the icon.
+function recLine(s, cls){
+  if(s.rec!=='yes') return '';
+  return `<span class="${cls} is-rec">${REC_SVG}This session will be recorded</span>`;
+}
+function roomLine(room, cls){
+  if(!room) return '';
+  return `<span class="${cls||'session-room'}">${ROOM_SVG}${esc(roomLabel(room))}</span>`;
+}
+// Short notes shown on a card without opening it, keyed by session title.
+const CARD_NOTES=Object.fromEntries(Object.entries(CONFIG.cardNotes||{}).map(([k,v])=>[k.trim().toLowerCase(),v]));
+function cardNote(s){ return CARD_NOTES[String(s.title||'').trim().toLowerCase()]||''; }
+function cardHTML(s){
+  const isSaved=saved.has(s.id);
+  const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>`;
+  // Layout scales with speaker count: <4 → single inline row, 4+ → 2 cols, Show & Tell (many) → 3 cols.
+  const rowCls = 'speaker-row' + (s.type==='Show & Tell'?' cols-3':(s.sp.length<4?' inline':''));
+  const spRow = s.sp.length?`<div class="${rowCls}" style="margin-top:.55rem">${s.sp.map(speakerPill).join('')}</div>`:'';
+  if(!s.type){   // no type: title + bookmark on one row (no empty-chip gap), speakers below
+    return `<div class="session-card" onclick="navigate('session','${s.id}')">
+      <div class="card-head-row"><h3 class="session-title">${esc(s.title)}</h3>${saveBtn}</div>
+      ${roomLine(s.room)}
+      ${cardNote(s)?`<p class="session-note">${esc(cardNote(s))}</p>`:''}
+      ${recLine(s,'session-rec')}
+      ${spRow}
+    </div>`;
+  }
+  return `<div class="session-card" onclick="navigate('session','${s.id}')">
+    <div class="card-top">
+      <span class="type-chip ${TC[s.type]||''}">${esc(s.type)}</span>
+      ${saveBtn}
+    </div>
+    <h3 class="session-title">${esc(s.title)}</h3>
+    ${roomLine(s.room)}
+    ${recLine(s,'session-rec')}
+    ${spRow}
+  </div>`;
+}
+// Multiple talks in the same room+slot (e.g. the Show & Tell lightning talks)
+// collapse into one card with a compact list, so the timeline stays short.
+function groupCardHTML(items){
+  const types=[...new Set(items.map(s=>s.type).filter(Boolean))];
+  const chip = types.length===1 ? `<span class="type-chip ${TC[types[0]]||''}">${esc(types[0])}</span>` : '';
+  return `<div class="session-card group-card">
+    ${chip?`<div class="card-top">${chip}</div>`:''}
+    ${roomLine(items[0]&&items[0].room)}
+    <div class="group-list">
+      ${items.map(s=>{
+        const isSaved=saved.has(s.id);
+        const spHTML=s.sp.map(speakerPill).join('');
+        return `<div class="group-item" onclick="navigate('session','${s.id}')">
+          <div class="group-item-main"><div class="group-item-title">${esc(s.title)}</div>${recLine(s,'session-rec')}${spHTML?`<div class="speaker-row${s.sp.length<4?' inline':''}" style="margin-top:.45rem">${spHTML}</div>`:''}</div>
+          <button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+// In the general program view, a room-slot full of Show & Tell lightning talks
+// collapses to ONE card (like a single session) showing all their speakers;
+// tapping it opens the Show & Tell filter where the talks are listed individually.
+function showTellCard(items){
+  const sps=[...new Set(items.flatMap(s=>s.sp))];
+  const recs=[...new Set(items.map(s=>s.rec))];
+  const pills=sps.length?`<div class="speaker-row cols-3" style="margin-top:.55rem">${sps.map(speakerPill).join('')}</div>`:'';
+  return `<div class="session-card" onclick="setType('Show & Tell')">
+    <div class="card-top"><span class="type-chip ${TC['Show & Tell']||''}">Show &amp; Tell</span></div>
+    <h3 class="session-title">Show &amp; Tell</h3>
+    ${roomLine(items[0]&&items[0].room)}
+    ${recs.length===1?recLine({rec:recs[0],type:'Show & Tell'},'session-rec'):''}
+    ${pills}
+  </div>`;
+}
+// A coworking space entry: shown once per day with its full hours as text.
+function coworkCardHTML(s){
+  const isSaved=saved.has(s.id);
+  const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>`;
+  const clickable = s.desc || s.sp.length;
+  return `<div class="session-card"${clickable?` onclick="navigate('session','${s.id}')"`:''}>
+    <div class="card-top"><span class="type-chip ${TC['Coworking']||''}">Coworking</span>${saveBtn}</div>
+    <h3 class="session-title">${esc(s.title)}</h3>
+    <p class="cowork-hours">${esc(s.timeText)}${s.room?` · ${esc(roomLabel(s.room))}`:''}</p>
+  </div>`;
+}
+// Logistics blocks (Break, Coworking, Registrations, …): a slim muted row,
+// clickable to a detail only when there is something to show (desc / speaker).
+function blockHTML(s){
+  const clickable = s.desc || s.sp.length;
+  return `<div class="block-row${clickable?' has-detail':''}"${clickable?` onclick="navigate('session','${s.id}')"`:''}>
+    <span class="block-title">${esc(s.title)}</span>
+    ${roomLine(s.room,'block-room')}
+  </div>`;
+}
+
+/* ─── GRID VIEW ─── */
+const GRID_STEP=15;   // minutes per grid row
+const ROOM_ORDER=CONFIG.rooms||[];
+function gridRooms(list){
+  const rank=r=>{ if(!r) return 999; const i=ROOM_ORDER.indexOf(r); return i<0?500:i; };
+  return [...new Set(list.map(s=>s.room||''))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
+}
+// Place one day's sessions on a rooms × 15-minute grid. Talks sharing a room and
+// time range (Show & Tell) share one cell. Untimed sessions are left out.
+function gridLayout(list){
+  const timed=list.filter(s=>s.time);
+  if(!timed.length) return null;
+  const span=s=>{ const a=timeToMinutes(s.time,s.ampm); const b=s.end?timeToMinutes(...s.end.split(' ')):a+60; return [a, b>a?b:a+GRID_STEP]; };
+  const rooms=gridRooms(timed);
+  let startMin=Infinity, endMin=0;
+  const byKey=new Map();
+  timed.forEach(s=>{
+    const [a,b]=span(s);
+    startMin=Math.min(startMin,a); endMin=Math.max(endMin,b);
+    const k=`${s.room||''}|${a}|${b}`;
+    if(!byKey.has(k)) byKey.set(k,{room:s.room||'', start:a, end:b, items:[]});
+    byKey.get(k).items.push(s);
+  });
+  startMin=Math.floor(startMin/60)*60; endMin=Math.ceil(endMin/60)*60;
+  const cells=[...byKey.values()].map(c=>({...c,
+    col:rooms.indexOf(c.room),
+    rowStart:(c.start-startMin)/GRID_STEP,
+    rowEnd:(c.end-startMin)/GRID_STEP,
+  })).sort((x,y)=>x.start-y.start||x.col-y.col);
+  return {rooms, startMin, endMin, rows:(endMin-startMin)/GRID_STEP, cells};
+}
+function minutesLabel(m){
+  const h=Math.floor(m/60)%24, mm=m%60;
+  return `${((h+11)%12)+1}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+}
+function gridHTML(list, day){
+  const L=gridLayout(list); if(!L) return '';
+  const ROW='1.6rem';
+  const clock=venueClock(new Date());
+  const isToday=clock && String(day)===eventDayFor(new Date());
+  let out=`<div class="sgrid" style="grid-template-columns:4.6rem repeat(${L.rooms.length}, minmax(0,1fr));grid-template-rows:auto repeat(${L.rows}, ${ROW});min-width:calc(4.6rem + ${L.rooms.length} * 9.5rem)">`;
+  out+='<div class="sgrid-corner"></div>';
+  L.rooms.forEach((r,i)=>{ out+=`<div class="sgrid-room" style="grid-column:${i+2}">${r?esc(roomLabel(r)):'Off-site / Other'}</div>`; });
+  for(let m=L.startMin; m<L.endMin; m+=30){
+    const row=(m-L.startMin)/GRID_STEP+2;
+    out+=`<div class="sgrid-time" style="grid-row:${row} / span 2">${minutesLabel(m)}</div><div class="sgrid-line" style="grid-row:${row}"></div>`;
+  }
+  L.cells.forEach(c=>{
+    const live=isToday && c.start<=clock.min && clock.min<c.end;
+    const first=c.items[0];
+    const type=first.type;
+    const when=`${minutesLabel(c.start).replace(/ (AM|PM)$/,(x,ap)=>minutesLabel(c.end).endsWith(ap)?'':x)} – ${minutesLabel(c.end)}`;
+    // As many title lines as the cell's height leaves room for (1 row ≈ 25.6px, a line ≈ 15.6px).
+    const lines=Math.max(1, Math.floor(((c.rowEnd-c.rowStart)*25.6-4-13-14)/15.6));
+    const pos=`grid-column:${c.col+2};grid-row:${c.rowStart+2} / ${c.rowEnd+2}`;
+    const cls=`sgrid-cell ${TC[type]||''}${live?' is-live':''}`;
+    if(c.items.length>1){
+      const label=type||'Sessions';
+      out+=`<div class="${cls}" style="${pos}" data-type="${esc(type)}" onclick="openGridGroup(this.dataset.type)" title="${esc(label)}">
+        <span class="sgrid-meta">${esc(when)} · ${c.items.length} talks</span><span class="sgrid-title" style="-webkit-line-clamp:${lines}">${esc(label)}</span></div>`;
+    } else {
+      out+=`<div class="${cls}" style="${pos}" onclick="navigate('session','${first.id}')" title="${esc(first.title)}">
+        <span class="sgrid-meta">${esc(when)}${type?' · '+esc(type):''}</span><span class="sgrid-title" style="-webkit-line-clamp:${lines}">${esc(first.title)}</span></div>`;
+    }
+  });
+  if(isToday && clock.min>=L.startMin && clock.min<L.endMin){
+    const off=clock.min-L.startMin;
+    out+=`<div class="sgrid-now" style="grid-row:${Math.floor(off/GRID_STEP)+2};margin-top:calc(${(off%GRID_STEP)/GRID_STEP} * ${ROW})"></div>`;
+  }
+  return out+'</div>';
+}
+function gridDaysHTML(f){
+  let html='';
+  DAY_META.forEach(({day,name,date})=>{
+    const g=gridHTML(f.filter(s=>s.day===day), day); if(!g) return;
+    html+=`<section class="grid-day" id="grid-day-${day}">
+      <div class="day-header"><div><div class="day-title">${esc(name)}</div><div class="day-date">${esc(date)}</div></div></div>
+      <div class="grid-scroll">${g}</div></section>`;
+  });
+  return html || '<div class="empty-state"><h3>No sessions found</h3><p>Try a different filter or search term.</p></div>';
+}
+
+function renderScheduleContent(){
+  lastClockKey=clockKey();
+  const f=filterSessions();
+  const el=document.getElementById('schedule-content'); if(!el) return;
+  const savedTimed = showSavedOnly ? S.filter(s=>saved.has(s.id)&&s.time&&s.day).length : 0;
+  const savedNote = showSavedOnly
+    ? '<p class="saved-note">Saved sessions are stored on this device only. To see them on another device, save them there too.</p>'
+      + (savedTimed ? `<button class="cal-btn saved-ics" onclick="downloadSavedICS()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Add all ${savedTimed} saved to calendar (.ics)</button>` : '')
+    : '';
+  if(!f.length){
+    // Empty states: in "My saved" mode show a saved-specific message; otherwise a
+    // selected category with no sessions yet reads as "Coming soon", and an empty
+    // search reads as "no results".
+    let empty;
+    if(showSavedOnly){
+      empty = `<div class="empty-state"><h3>No saved sessions${activeType!=='All'?` in ${esc(activeType)}`:''}</h3><p>Tap the bookmark on a session to save it here.</p></div>`;
+    } else if(activeType!=='All' && !searchQ){
+      empty = `<div class="empty-state"><h3>Coming soon</h3><p>${esc(activeType)} sessions will be announced soon — check back shortly.</p></div>`;
+    } else {
+      empty = '<div class="empty-state"><h3>No sessions found</h3><p>Try a different filter or search term.</p></div>';
+    }
+    el.innerHTML = savedNote + empty;
+    return;
+  }
+  if(viewMode==='grid'){ el.innerHTML = savedNote + gridDaysHTML(f); return; }
+  const buildBlock = (key, grp, live) => {
+    const [time,ampm,end]=key.split('|');
+    const talks=grp.filter(s=>!s.block), blks=grp.filter(s=>s.block);
+    // Group concurrent talks in the SAME room (a sequence like Show & Tell) into one card.
+    const byRoom=new Map();
+    talks.forEach(s=>{ const r=s.room||('_'+s.id); if(!byRoom.has(r)) byRoom.set(r,[]); byRoom.get(r).push(s); });
+    let cards='';
+    byRoom.forEach(items=>{
+      if(items.length>1){
+        // A room full of Show & Tell talks collapses to one card in the general
+        // view; under the Show & Tell filter it stays expanded as a list.
+        cards += (activeType!=='Show & Tell' && items.every(s=>s.type==='Show & Tell'))
+          ? showTellCard(items) : groupCardHTML(items);
+      } else {
+        cards += cardHTML(items[0]);
+      }
+    });
+    blks.forEach(s=>{ cards += blockHTML(s); });
+    // Registrations is an open window — show only its start time, no end.
+    const startOnly = grp.length>0 && grp.every(s=>s.block && /registration/i.test(s.title));
+    const showEnd = end && !startOnly;
+    return `<div class="time-block">
+      ${time?`<div class="time-block-header">${esc(time)} ${esc(ampm)}${showEnd?` – ${esc(end)}`:''}${live?'<span class="now-badge">Now</span>':''}</div>`:''}
+      <div class="concurrent-grid">${cards}</div>
+    </div>`;
+  };
+  const timeBlocks = arr => [...groupTime(arr)].map(([k,g])=>buildBlock(k,g)).join('');
+  let html='';
+  const clock=venueClock(new Date());
+  const today=eventDayFor(new Date());
+  DAY_META.forEach(({day,name,date})=>{
+    const ds=f.filter(s=>s.day===day); if(!ds.length) return;
+    // Coworking shows once per day as its own card (with full hours), placed right
+    // next to the time slot when it (next) opens, rather than mixed into a time slot.
+    const cowork=ds.filter(s=>s.type==='Coworking'), rest=ds.filter(s=>s.type!=='Coworking');
+    let coworkHTML='', coworkRanges=[];
+    if(cowork.length){
+      // A day's coworking blocks combine into ONE card: "9:00 AM – 12:00 PM and 1:30 PM – 6:00 PM".
+      const ranges=cowork.map(s=>{
+        const t=parseTimeRange(s.timeText);
+        return t ? {min:timeToMinutes(t.time,t.ampm), end:t.end?timeToMinutes(...t.end.split(' ')):99999, label:`${t.time} ${t.ampm}${t.end?` – ${t.end}`:''}`} : {min:99999, end:99999, label:s.timeText};
+      }).sort((a,b)=>a.min-b.min);
+      coworkRanges=ranges;
+      const merged={...cowork[0], timeText: ranges.map(r=>r.label).join(' and ')};
+      coworkHTML=`<div class="concurrent-grid" style="margin:1.25rem 0">${coworkCardHTML(merged)}</div>`;
+    }
+    let groups=[...groupTime(rest)];
+    // On today's day, start at the slot happening now: finished slots fold behind a toggle.
+    // "All days" always shows the full program.
+    const isToday = clock && String(day)===today;
+    const past = isToday && activeDay!=='all' && !searchQ ? groups.filter(([k])=>slotEnded(k,clock.min)) : [];
+    let pastHTML='';
+    if(past.length && past.length<groups.length){
+      pastHTML=`<button class="past-toggle" onclick="togglePast()">${showPast?'Hide':'Show'} ${past.length} earlier time slot${past.length>1?'s':''}</button>`;
+      if(!showPast) groups=groups.filter(([k])=>!slotEnded(k,clock.min));
+    }
+    const blocks=groups.map(([k,g])=>buildBlock(k,g,isToday&&slotLive(k,clock.min)));
+    let body;
+    if(coworkHTML && blocks.length){
+      const idx=coworkSlotIndex(groups.map(([k])=>k), coworkRanges, isToday?clock.min:null);
+      body=blocks.slice(0,idx+1).join('') + coworkHTML + blocks.slice(idx+1).join('');
+    } else {
+      body=coworkHTML + blocks.join('');
+    }
+    body=pastHTML + body;
+    html+=`<section class="day-section" id="day-${day}">
+      <div class="day-header"><div><div class="day-title">${esc(name)}</div><div class="day-date">${esc(date)}</div></div></div>
+      ${body}</section>`;
+  });
+  const noDay=f.filter(s=>!DAY_META.some(d=>d.day===s.day));   // defensive: sessions with an unset Day
+  if(noDay.length){
+    html+=`<section class="day-section"><div class="day-header"><div class="day-title">Day TBD</div></div>${timeBlocks(noDay)}</section>`;
+  }
+  el.innerHTML=savedNote + (html || '<div class="empty-state"><h3>No sessions found</h3><p>Try a different filter or search term.</p></div>');
+}
+
+/* ─── SESSION DETAIL VIEW ─── */
+function renderDetailView(id){
+  const s=S.find(x=>x.id===id); if(!s) {navigate('schedule');return;}
+  track('view_session', sessionParams(s));
+  const isSaved=saved.has(id);
+  const speakerEntries=s.sp.map(k=>({slug:spSlug(k), p:SP(k)})).filter(x=>x.p);
+  const dm=DAY_META.find(d=>d.day===s.day);
+  const dayLabel=dm?`${dm.name}, ${dm.date}`:'';
+  // Coworking spans two ranges — show its full hours string, not just the parsed first range.
+  const timeDisplay = (s.type==='Coworking' && s.timeText) ? s.timeText : (s.time?`${s.time} ${s.ampm}${s.end?` – ${s.end}`:''}`:'');
+
+  document.getElementById('main-view').innerHTML=`
+    <div class="detail-view">
+      <button class="detail-back" onclick="navigate('schedule')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to sessions
+      </button>
+
+      <div class="detail-header">
+        ${s.type?`<span class="type-chip ${TC[s.type]||''}">${esc(s.type)}</span>`:''}
+        <h1 class="detail-title">${esc(s.title)}</h1>
+        ${(timeDisplay||s.room||dayLabel||s.cap||s.rec)?`<div class="detail-meta">
+          ${timeDisplay?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(timeDisplay)}</span>`:''}
+          ${dayLabel?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${esc(dayLabel)}</span>`:''}
+          ${s.room?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(roomLabel(s.room))}</span>`:''}
+          ${s.cap?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Capacity: ${esc(s.cap)}</span>`:''}
+          ${recLine(s,'detail-meta-item')}
+        </div>`:''}
+        <div class="detail-save-row">
+          <button class="btn-save${isSaved?' saved':''}" data-save="${id}" onclick="toggleSave('${id}',event)">
+            ${bookmarkSVG(isSaved)} ${isSaved?'Session saved':'Save session'}
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-left">
+
+          ${speakerEntries.length?`
+          <div class="detail-section">
+            <div class="detail-section-label">Speakers</div>
+            <div class="speakers-grid">
+              ${speakerEntries.map(({slug,p})=>`
+                <div class="speaker-card" onclick="navigate('speaker','${slug}')">
+                  ${avatarHTML(p,'lg')}
+                  <div class="speaker-info">
+                    <div class="sp-name">${esc(p.n)}</div>
+                    <div class="sp-title">${esc(p.t)}${p.o?' · '+esc(p.o):''}</div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`:''}
+
+          ${s.desc?`
+          <div class="detail-section">
+            <div class="detail-section-label">About this session</div>
+            <div class="detail-full-desc">${descHTML(s.desc)}</div>
+          </div>`:''}
+
+        </div>
+
+        <div class="detail-right">
+          ${(s.time&&s.day)?`<div class="detail-sidebar-card">
+            <div class="sidebar-card-label">Add to calendar</div>
+            <a class="cal-btn" href="${esc(googleCalUrl(s))}" target="_blank" rel="noopener noreferrer" onclick="trackCal('${id}','google')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Google Calendar
+            </a>
+            <button class="cal-btn" onclick="downloadICS('${id}')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download .ics
+            </button>
+          </div>`:''}
+          <div class="detail-sidebar-card">
+            <div class="sidebar-card-label">Quick links</div>
+            <a class="quick-link" onclick="navigate('schedule')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              All sessions
+            </a>
+            <a class="quick-link" onclick="navigate('speakers')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              All speakers
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ─── SPEAKERS VIEW ─── */
+function renderSpeakersView(){
+  // Build sessionsBySlug map
+  const spSessions={};
+  S.filter(s=>!s.block).forEach(s=>{
+    s.sp.forEach(k=>{
+      const sl=spSlug(k);
+      if(!spSessions[sl]) spSessions[sl]=[];
+      spSessions[sl].push(s);
+    });
+  });
+  // Get all speakers, minus any listed in hiddenSpeakers in event.config.js.
+  // Only people who appear on a session are listed: the speakers table also holds
+  // records that are not confirmed for the program yet.
+  const skip=new Set(CONFIG.hiddenSpeakers||[]);
+  const slugs=Object.keys(SPEAKERS).filter(k=>!skip.has(k) && spSessions[k]);
+  // Alphabetize by last name (surname), tie-break by full name. Display is unchanged.
+  slugs.sort((a,b)=>sortName(SPEAKERS[a]).localeCompare(sortName(SPEAKERS[b])) || SPEAKERS[a].n.localeCompare(SPEAKERS[b].n));
+
+  // Group by the first letter of the last name
+  const groups={};
+  slugs.forEach(sl=>{
+    const l=(sortName(SPEAKERS[sl])[0]||'#').toUpperCase();
+    if(!groups[l]) groups[l]=[];
+    groups[l].push(sl);
+  });
+
+  let html=`
+    <div class="speakers-header">
+      <div class="header-eyebrow"><div class="eyebrow-dot"></div>${esc(EVENT_NAME)}</div>
+      <h1>Speakers</h1>
+      <p>${slugs.length} speakers presenting at ${esc(EVENT_NAME)}.</p>
+      <nav class="page-nav">
+        <button class="nav-pill" onclick="navigate('schedule')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Sessions
+        </button>
+        <button class="nav-pill active" onclick="navigate('speakers')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Speakers
+        </button>
+        ${guideLink()}
+      </nav>
+    </div>`;
+
+  Object.keys(groups).sort().forEach(letter=>{
+    html+=`<div class="alpha-section">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+        <div class="alpha-badge">${esc(letter)}</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+      </div>
+      <div class="speakers-grid-cards">
+        ${groups[letter].map(sl=>{
+          const p=SPEAKERS[sl];
+          const ss=spSessions[sl]||[];
+          return `<div class="speaker-card-grid" onclick="navigate('speaker','${sl}')">
+            ${avatarHTML(p,'lg')}
+            <div class="speaker-card-info">
+              <div class="name">${esc(p.n)}</div>
+              <div class="title">${esc(p.t||'Speaker')}</div>
+              ${p.o?`<div class="org">${esc(p.o)}</div>`:''}
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+
+  document.getElementById('main-view').innerHTML=html;
+}
+
+/* ─── INDIVIDUAL SPEAKER PROFILE ─── */
+function renderSpeakerView(slug){
+  const p=SPEAKERS[slug];
+  if(!p){navigate('speakers');return;}
+  track('view_speaker', {speaker_slug:slug, speaker_name:p.n});
+  // Find sessions
+  const sessions=S.filter(s=>!s.block&&s.sp.some(k=>spSlug(k)===slug));
+  // Format bio: split paragraphs by newlines
+  const bioHtml = descHTML(p.b) || '<p class="no-sessions">No bio available yet.</p>';
+
+  document.getElementById('main-view').innerHTML=`
+    <div class="detail-view">
+      <button class="detail-back" onclick="navigate('speakers')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to all speakers
+      </button>
+
+      <div class="profile-header">
+        ${avatarHTML(p,'profile')}
+        <div class="profile-info">
+          <h1 class="profile-name">${esc(p.n)}</h1>
+          ${p.t?`<div class="profile-title">${esc(p.t)}</div>`:''}
+          ${p.o?`<div class="profile-org">${esc(p.o)}</div>`:''}
+          ${httpUrl(p.li,true)?`<a class="profile-linkedin" href="${esc(httpUrl(p.li,true))}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;margin-top:.55rem;font-size:.82rem;font-weight:600;color:var(--blue-teal);text-decoration:none">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.34 17V9.99H6.01V17h2.33zM7.18 8.86a1.35 1.35 0 100-2.7 1.35 1.35 0 000 2.7zM18 17v-3.85c0-2.05-.44-3.63-2.84-3.63-1.15 0-1.92.63-2.24 1.23h-.03V9.99H10.6V17h2.33v-3.47c0-.92.17-1.8 1.31-1.8 1.12 0 1.14 1.05 1.14 1.86V17H18z"/></svg>
+            LinkedIn
+          </a>`:''}
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-left">
+          <div class="detail-section">
+            <div class="detail-section-label">About</div>
+            <div class="profile-bio">${bioHtml}</div>
+          </div>
+
+          <div class="detail-section">
+            <div class="detail-section-label">Sessions</div>
+            ${sessions.length
+              ? sessions.map(s=>{
+                  const when=sessionWhen(s);
+                  return `<div class="session-mini" onclick="navigate('session','${s.id}')">
+                    ${s.type?`<span class="type-chip ${TC[s.type]||''}">${esc(s.type)}</span>`:''}
+                    <div class="session-mini-info">
+                      <div class="session-mini-title">${esc(s.title)}</div>
+                      ${when?`<div class="session-mini-meta">${esc(when)}</div>`:''}
+                    </div>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="flex-shrink:0"><polyline points="9 18 15 12 9 6"/></svg>
+                  </div>`;
+                }).join('')
+              : '<p class="no-sessions">No sessions listed yet.</p>'}
+          </div>
+        </div>
+
+        <div class="detail-right">
+          <div class="detail-sidebar-card">
+            <div class="sidebar-card-label">Quick links</div>
+            <a class="quick-link" onclick="navigate('speakers')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              All speakers
+            </a>
+            <a class="quick-link" onclick="navigate('schedule')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              All sessions
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ─── INIT ─── */
+/* ─── DATA LOADING ─── */
+// The page reads a pre-baked, same-origin data.json (produced by
+// scripts/bake-data.mjs in CI) instead of calling Airtable directly — so there
+// is no token in the page and no per-visitor API load. data.json keeps
+// Airtable's record shape, so loadData() and the parsing below are unchanged.
+const TABLES = { schedule: "Schedule", speakers: "Speakers" };
+
+let _dataPromise = null;
+function loadBakedData() {
+  if (!_dataPromise) {
+    _dataPromise = fetch('data.json', { cache: 'no-cache' }).then(r => {
+      if (!r.ok) throw new Error(`Couldn't load data.json (HTTP ${r.status})`);
+      return r.json();
+    }).catch(err => { _dataPromise = null; throw err; }); // clear cache so "Try again" can retry
+  }
+  return _dataPromise;
+}
+
+async function fetchTable(tableName) {
+  const data = await loadBakedData();
+  const records = data[tableName];
+  if (!Array.isArray(records)) throw new Error(`data.json is missing the "${tableName}" table`);
+  return records;
+}
+
+function slugify(name) {
+  return (name || '').toLowerCase().normalize('NFKD').replace(/[^\x00-\x7f]/g,'').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function initialsOf(name) {
+  const parts = (name || '').trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+  if (parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+  return '??';
+}
+// Last name = the last word of the full name (for alphabetizing speakers by surname).
+function lastName(name) {
+  const parts = (name || '').trim().split(/\s+/).filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : '';
+}
+// Surname used to alphabetize a speaker: the Airtable "Last Name only" override
+// when set (handles compound surnames like "Mondria Terol" → M), else the last
+// word of the full name.
+function sortName(p) {
+  const ln = ((p && p.ln) || '').trim();
+  return ln || lastName(p && p.n);
+}
+const _PALETTE = ['#418a9e', '#436c6f', '#81c0c9'];
+function pickColor(slug) {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h + slug.charCodeAt(i) * 31) | 0;
+  return _PALETTE[Math.abs(h) % _PALETTE.length];
+}
+
+function showLoading() {
+  document.getElementById('main-view').innerHTML = `
+    <div style="text-align:center;padding:5rem 2rem">
+      <div style="display:inline-block;width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--blue-teal);border-radius:50%;animation:spin 1s linear infinite"></div>
+      <p style="margin-top:1.5rem;color:var(--muted);font-size:.95rem">Loading the latest schedule…</p>
+      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+    </div>`;
+}
+
+function showError(err) {
+  const msg = (err && err.message) ? err.message : String(err);
+  document.getElementById('main-view').innerHTML = `
+    <div style="text-align:center;padding:3rem 2rem;color:var(--muted)">
+      <h2 style="font-family:'Playfair Display',serif;color:var(--charcoal);font-size:1.6rem;margin-bottom:1rem">Couldn't load schedule</h2>
+      <p style="max-width:520px;margin:0 auto 1.5rem">There was a problem loading data.json. Check that the file exists and is valid JSON, then try again.</p>
+      <details style="text-align:left;max-width:520px;margin:0 auto;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1rem">
+        <summary style="cursor:pointer;font-weight:600;color:var(--charcoal);font-size:.88rem">Technical details</summary>
+        <pre style="margin-top:.75rem;font-size:.75rem;color:var(--charcoal);white-space:pre-wrap;font-family:monospace;line-height:1.5">${esc(msg)}</pre>
+      </details>
+      <button onclick="loadData()" style="margin-top:1.5rem;background:var(--blue-teal);color:white;border:none;padding:.6rem 1.4rem;border-radius:999px;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer">Try again</button>
+    </div>`;
+}
+
+
+function getStr(fields, ...patterns) {
+  if (!fields) return '';
+  const keys = Object.keys(fields);
+  for (const pattern of patterns) {
+    const target = pattern.toLowerCase().trim();
+    for (const k of keys) {
+      if (k.trim().toLowerCase() === target) {
+        const v = fields[k];
+        if (v == null) continue;
+        if (Array.isArray(v)) {
+          if (v.length === 0) continue;
+          const first = v[0];
+          if (typeof first === 'string') return first.trim();
+          if (typeof first === 'object' && first) return String(first.name || first.text || first.value || '').trim();
+          return String(first).trim();
+        }
+        if (typeof v === 'object') return String(v.name || v.text || v.value || '').trim();
+        return String(v).trim();
+      }
+    }
+  }
+  return '';
+}
+
+async function loadData() {
+  showLoading();
+  try {
+    const [speakersRaw, sessionsRaw] = await Promise.all([
+      fetchTable(TABLES.speakers),
+      fetchTable(TABLES.schedule)
+    ]);
+
+    // Build SPEAKERS — keyed by slug-of-name (this map doubles as SPEAKERS_BY_NAME),
+    // plus a record-id → slug lookup for resolving "Speaker Form" linked records.
+    SPEAKERS = {};
+    const SPEAKERS_BY_ID = {}; // Airtable record id -> slug
+    speakersRaw.forEach(rec => {
+      const f = rec.fields || {};
+      const name = getStr(f, 'Name');
+      if (!name) return;
+      const slug = slugify(name);
+      // Headshot is an attachment field: array of objects with a .url
+      let photo = '';
+      const keys = Object.keys(f);
+      const photoKey = keys.find(k => /headshot|photo|image|picture/i.test(k));
+      if (photoKey) {
+        const arr = f[photoKey];
+        if (Array.isArray(arr) && arr[0] && arr[0].url) photo = arr[0].url;
+      }
+      // LinkedIn may be empty or a stray "n/a" — treat both as no link
+      let li = getStr(f, 'LinkedIn');
+      if (/^n\/?a$/i.test(li.trim())) li = '';
+      SPEAKERS[slug] = {
+        n: name,
+        ln: getStr(f, 'Last Name only'),   // optional surname override for alpha sort
+        t: getStr(f, 'Role'),
+        o: getStr(f, 'Organization'),
+        b: getStr(f, 'Bio'),
+        p: photo,
+        li,
+        i: initialsOf(name),
+        bg: pickColor(slug),
+      };
+      SPEAKERS_BY_ID[rec.id] = slug;
+    });
+
+    // Build S (sessions)
+    S = [];
+    sessionsRaw.forEach(rec => {
+      const f = rec.fields || {};
+      const title = getStr(f, 'Title');
+      if (!title) return; // skip rows with no title
+
+      // "Speaker Form" links sessions to speakers, but the sync can expose it
+      // several ways: an array of record ids ("rec…"), an array of name strings,
+      // an array of {id,name} objects, OR a single comma-separated string of
+      // names (the form this base actually uses, e.g. "Ana Pérez, Juan Díaz").
+      // Normalize all of those into a flat list of entries, then resolve each.
+      const sp = [];
+      const linkedRaw = f['Speaker Form'];
+      let entries = [];
+      if (Array.isArray(linkedRaw)) {
+        entries = linkedRaw;
+      } else if (typeof linkedRaw === 'string') {
+        // Split a comma / semicolon / "and" / "&" separated string into names
+        entries = linkedRaw.split(/[,;]|\sand\s|\s&\s/);
+      } else if (linkedRaw && typeof linkedRaw === 'object') {
+        entries = [linkedRaw];
+      }
+      entries.forEach(entry => {
+        let slug = null;
+        if (typeof entry === 'string') {
+          const val = entry.trim();
+          if (!val) return;
+          if (/^rec[a-zA-Z0-9]+$/.test(val)) {
+            slug = SPEAKERS_BY_ID[val] || null;            // record id
+          } else {
+            const s = slugify(val);                         // speaker name
+            if (SPEAKERS[s]) slug = s;
+          }
+        } else if (entry && typeof entry === 'object') {
+          // Some configs expand the link into an object {id, name}
+          if (entry.id && SPEAKERS_BY_ID[entry.id]) {
+            slug = SPEAKERS_BY_ID[entry.id];
+          } else {
+            const s = slugify(entry.name || entry.value || '');
+            if (SPEAKERS[s]) slug = s;
+          }
+        }
+        // Skip anything we can't resolve — don't crash
+        if (slug && !sp.includes(slug)) sp.push(slug);
+      });
+
+      const _fmt = getStr(f, 'Format').trim();
+      const _t = parseTimeRange(getStr(f, 'Time'));
+      S.push({
+        id: rec.id,
+        type: _fmt.split('(')[0].trim(),                 // '' for content-less logistics markers
+        block: (_fmt || getStr(f, 'Description') || sp.length) ? 0 : 1,  // slim block only when there's no format AND no content
+        title,
+        sp,
+        desc: getStr(f, 'Description'),
+        day: parseDay(getStr(f, 'Day')),
+        time: _t ? _t.time : '',
+        ampm: _t ? _t.ampm : '',
+        end: _t ? _t.end : '',
+        timeText: getStr(f, 'Time'),                     // raw hours string (coworking shows the full compound range)
+        room: getStr(f, 'Room').replace(/\s*\[[^\]]*\]\s*$/, '').trim(),   // strip trailing [capacity]
+        cap: getStr(f, 'Capacity'),
+        rec: recState(getStr(f, 'Recording')),
+      });
+    });
+
+    // Order for the timed agenda: by day, then start time (no-time items last), then title.
+    const startMin = s => s.time ? timeToMinutes(s.time, s.ampm) : 99999;
+    const endMin = s => { if(!s.end) return startMin(s); const [t,a]=String(s.end).split(' '); return timeToMinutes(t, a); };
+    S.sort((a, b) => (a.day - b.day) || (startMin(a) - startMin(b)) || (endMin(a) - endMin(b)) || a.title.localeCompare(b.title));
+
+    routeFromHash();   // open a deep link (#/session/… or #/speaker/…) if present, else schedule
+  } catch (err) {
+    console.error('Schedule load failed:', err);
+    showError(err);
+  }
+}
+
+applyBranding();
+renderSponsors();
+showCookieBar();
+loadData();
+// Keep "today" current while the page stays open: once a slot starts or ends (or
+// the day changes) re-render, so the schedule moves on to the next slot by itself.
+setInterval(()=>{
+  if(!S.length || currentView!=='schedule' || clockKey()===lastClockKey) return;
+  const today=eventDayFor(new Date());
+  if(dayAuto && activeDay!==today){ activeDay=today; renderScheduleView(); }
+  else renderScheduleContent();
+}, 60000);
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: Bake → staging
+
+# Step 1 of 2 in the content publish flow (optional: only for Airtable users).
+#
+# Click "Run workflow" in the Actions tab. This bakes the latest Airtable content
+# onto the `staging` branch. If your host builds branch previews, check it there.
+# When you're happy, run "Publish staging → live". Nothing here touches the live site.
+#
+# Requires the AIRTABLE_TOKEN repository secret (a read-only token scoped to your
+# base) and the AIRTABLE_BASE_ID repository variable.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bake-staging   # never bake twice at once; later runs queue
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main           # always bake against the current live branch
+          fetch-depth: 0      # full history so we can push a clean staging branch
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Install ImageMagick (headshot compression)
+        # apt mirrors occasionally hang; don't let that block the bake. New images
+        # would ship uncompressed (rare) and the runner usually has ImageMagick
+        # pre-installed anyway, so compression still works in practice.
+        continue-on-error: true
+        timeout-minutes: 3
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Bake data.json + headshots from Airtable
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ vars.AIRTABLE_BASE_ID }}
+        run: node scripts/bake-data.mjs
+
+      - name: Push the baked snapshot to the staging branch
+        run: |
+          if [ -z "$(git status --porcelain data.json assets/headshots)" ]; then
+            echo "No content changes since the last bake — staging already matches Airtable."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Reset staging to main + exactly one "baked snapshot" commit, so live is
+          # only ever main + the reviewed content delta.
+          git checkout -B staging
+          git add data.json assets/headshots
+          git commit -m "Bake Airtable snapshot for review ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push --force origin staging
+          echo "Pushed to staging. Review your preview, then run 'Publish staging → live'."

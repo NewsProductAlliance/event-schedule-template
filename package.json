@@ -1,0 +1,9 @@
+{
+  "name": "event-schedule-template",
+  "version": "1.0.0",
+  "description": "A static, dependency-free schedule site for conferences and events.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

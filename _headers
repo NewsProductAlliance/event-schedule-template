@@ -1,0 +1,25 @@
+# Cache rules for hosts that read _headers, such as Cloudflare Pages and Netlify.
+# Goal: schedule/content updates appear without a hard reload, while the big
+# immutable assets (headshots) cache forever.
+#
+# - index.html and data.json change on every content update but keep the same
+#   URL, so they must be revalidated every load (cheap: CF returns 304 via ETag
+#   when nothing changed). max-age=0, must-revalidate = "always check first".
+# - Headshots are content-addressed: each file is named by its stable Airtable
+#   attachment id, and a changed image gets a new id (new filename). So the URL
+#   only ever maps to one image — safe to cache for a year, immutable.
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/data.json
+  Cache-Control: public, max-age=0, must-revalidate
+
+/event.config.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/headshots/*
+  Cache-Control: public, max-age=31536000, immutable

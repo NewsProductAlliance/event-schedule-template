@@ -1,0 +1,298 @@
+{
+  "Speakers": [
+    {
+      "id": "recSpk00000000001",
+      "fields": {
+        "Name": "Avery Stone",
+        "Role": "Editor in Chief",
+        "Organization": "The Example Times",
+        "Bio": "Avery Stone is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    },
+    {
+      "id": "recSpk00000000002",
+      "fields": {
+        "Name": "Blair Okafor",
+        "Role": "Director of Product",
+        "Organization": "Sample Media Group",
+        "Bio": "Blair Okafor is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    },
+    {
+      "id": "recSpk00000000003",
+      "fields": {
+        "Name": "Casey Lindqvist",
+        "Role": "Head of Audience",
+        "Organization": "Placeholder Public Radio",
+        "Bio": "Casey Lindqvist is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    },
+    {
+      "id": "recSpk00000000004",
+      "fields": {
+        "Name": "Dana Ruiz",
+        "Role": "Staff Engineer",
+        "Organization": "Demo Labs",
+        "Bio": "Dana Ruiz is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    },
+    {
+      "id": "recSpk00000000005",
+      "fields": {
+        "Name": "Emery Tan",
+        "Role": "Researcher",
+        "Organization": "Fictional University",
+        "Bio": "Emery Tan is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    },
+    {
+      "id": "recSpk00000000006",
+      "fields": {
+        "Name": "Finley Haddad",
+        "Role": "Founder",
+        "Organization": "Mock Local News",
+        "Bio": "Finley Haddad is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    },
+    {
+      "id": "recSpk00000000007",
+      "fields": {
+        "Name": "Gray Nakamura",
+        "Role": "Design Lead",
+        "Organization": "Template Studio",
+        "Bio": "Gray Nakamura is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    },
+    {
+      "id": "recSpk00000000008",
+      "fields": {
+        "Name": "Harper Novak",
+        "Role": "Executive Director",
+        "Organization": "The Sample Foundation",
+        "Bio": "Harper Novak is a fictional speaker included to show how a bio looks. Replace this record with a real one."
+      }
+    }
+  ],
+  "Schedule": [
+    {
+      "id": "recSes00000000001",
+      "fields": {
+        "Title": "Registration",
+        "Day": [
+          "Tuesday"
+        ],
+        "Time": "04:00 PM - 05:30 PM",
+        "Room": "Lobby"
+      }
+    },
+    {
+      "id": "recSes00000000002",
+      "fields": {
+        "Title": "Opening Keynote: Why This Event Exists",
+        "Day": [
+          "Tuesday"
+        ],
+        "Time": "05:30 PM - 06:15 PM",
+        "Format": "Keynote",
+        "Room": "Main Hall",
+        "Speaker Form": "Avery Stone",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "yes",
+        "Capacity": "400"
+      }
+    },
+    {
+      "id": "recSes00000000003",
+      "fields": {
+        "Title": "Welcome Reception",
+        "Day": [
+          "Tuesday"
+        ],
+        "Time": "06:30 PM - 08:00 PM",
+        "Format": "Side Events",
+        "Room": "Terrace",
+        "Description": "Meet other attendees. Light refreshments provided."
+      }
+    },
+    {
+      "id": "recSes00000000004",
+      "fields": {
+        "Title": "Morning Keynote: Building for the Next Decade",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "09:00 AM - 09:45 AM",
+        "Format": "Keynote",
+        "Room": "Main Hall",
+        "Speaker Form": "Harper Novak",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "yes",
+        "Capacity": "400"
+      }
+    },
+    {
+      "id": "recSes00000000005",
+      "fields": {
+        "Title": "Panel: What Readers Actually Want",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "10:00 AM - 11:00 AM",
+        "Format": "Panel",
+        "Room": "Main Hall",
+        "Speaker Form": "Blair Okafor, Casey Lindqvist, Finley Haddad",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "yes",
+        "Capacity": "400"
+      }
+    },
+    {
+      "id": "recSes00000000006",
+      "fields": {
+        "Title": "Workshop: Mapping Your First Product Roadmap",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "10:00 AM - 11:00 AM",
+        "Format": "Interactive Workshop",
+        "Room": "Room 201",
+        "Speaker Form": "Gray Nakamura",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "No",
+        "Capacity": "40"
+      }
+    },
+    {
+      "id": "recSes00000000007",
+      "fields": {
+        "Title": "Masterclass: Audience Research on a Budget",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "11:15 AM - 12:15 PM",
+        "Format": "Masterclass",
+        "Room": "Room 201",
+        "Speaker Form": "Emery Tan",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "No",
+        "Capacity": "40"
+      }
+    },
+    {
+      "id": "recSes00000000008",
+      "fields": {
+        "Title": "Show & Tell: Small Teams, Big Launches",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "11:15 AM - 12:15 PM",
+        "Format": "Show & Tell",
+        "Room": "Main Hall",
+        "Speaker Form": "Dana Ruiz, Finley Haddad, Gray Nakamura",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "yes",
+        "Capacity": "400"
+      }
+    },
+    {
+      "id": "recSes00000000009",
+      "fields": {
+        "Title": "Lunch Break",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "12:15 PM - 01:30 PM"
+      }
+    },
+    {
+      "id": "recSes00000000010",
+      "fields": {
+        "Title": "Workshop: Designing Accessible Event Pages",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "01:30 PM - 02:45 PM",
+        "Format": "Interactive Workshop",
+        "Room": "Room 202",
+        "Speaker Form": "Gray Nakamura, Dana Ruiz",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "No",
+        "Capacity": "30"
+      }
+    },
+    {
+      "id": "recSes00000000011",
+      "fields": {
+        "Title": "Coworking Lounge",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "09:00 AM - 12:00 PM",
+        "Format": "Coworking",
+        "Room": "Room 105",
+        "Description": "Quiet tables and power outlets."
+      }
+    },
+    {
+      "id": "recSes00000000012",
+      "fields": {
+        "Title": "Coworking Lounge",
+        "Day": [
+          "Wednesday"
+        ],
+        "Time": "01:30 PM - 05:00 PM",
+        "Format": "Coworking",
+        "Room": "Room 105",
+        "Description": "Quiet tables and power outlets."
+      }
+    },
+    {
+      "id": "recSes00000000013",
+      "fields": {
+        "Title": "Masterclass: Sustainable Revenue for Local Newsrooms",
+        "Day": [
+          "Thursday"
+        ],
+        "Time": "09:30 AM - 10:30 AM",
+        "Format": "Masterclass",
+        "Room": "Room 201",
+        "Speaker Form": "Finley Haddad",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "No",
+        "Capacity": "40"
+      }
+    },
+    {
+      "id": "recSes00000000014",
+      "fields": {
+        "Title": "Panel: Measuring What Matters",
+        "Day": [
+          "Thursday"
+        ],
+        "Time": "10:45 AM - 11:45 AM",
+        "Format": "Panel",
+        "Room": "Main Hall",
+        "Speaker Form": "Casey Lindqvist, Emery Tan",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "yes",
+        "Capacity": "400"
+      }
+    },
+    {
+      "id": "recSes00000000015",
+      "fields": {
+        "Title": "Closing Keynote: What We Take Home",
+        "Day": [
+          "Thursday"
+        ],
+        "Time": "12:00 PM - 12:45 PM",
+        "Format": "Keynote",
+        "Room": "Main Hall",
+        "Speaker Form": "Avery Stone, Harper Novak",
+        "Description": "A fictional session included to show how a description looks. Replace it with your own program.",
+        "Recording": "yes",
+        "Capacity": "400"
+      }
+    }
+  ]
+}
