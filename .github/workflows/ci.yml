@@ -1,8 +1,8 @@
 name: CI
 
-# Runs the zero-dependency security tests on every push and PR. This is
-# independent of where the site is deployed (the Cloudflare Pages hosting +
-# deploy pipeline is tracked separately in #7).
+# Runs the zero-dependency tests on every push to main and on every PR. This is
+# independent of where the site is deployed; Cloudflare Pages builds from the
+# repository on its own (see "Deploying" in the README).
 
 on:
   push:

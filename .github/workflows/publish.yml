@@ -2,9 +2,10 @@ name: Publish staging → live
 
 # Step 2 of 2 in the content publish flow.
 #
-# After "Bake → staging" and reviewing your staging preview, click "Run workflow"
+# After "Bake → staging" and reviewing the staging preview, click "Run workflow"
 # here to go live. This promotes the EXACT reviewed content (data.json + headshots)
-# from the `staging` branch onto `main`; your host then rebuilds from `main`.
+# from the `staging` branch onto `main`; Cloudflare Pages then rebuilds production
+# from `main`.
 #
 # It does NOT re-bake — so an Airtable edit made after you reviewed staging can't
 # slip onto live. Only the content files are promoted, on top of whatever code is
@@ -43,4 +44,47 @@ jobs:
           git add -A data.json assets/headshots
           git commit -m "Publish: promote reviewed Airtable content to live"
           git push origin main
-          echo "Published to main. Your host will redeploy production."
+          echo "Published to main. Cloudflare Pages will redeploy production."
+
+      - name: Prune stale staging preview deployments
+        # Optional. Every bake creates a new staging preview on Cloudflare Pages and
+        # Cloudflare keeps them all. This deletes the older ones, keeping the newest
+        # KEEP_STAGING for quick rollback. It needs three repository settings:
+        #   secret   CLOUDFLARE_API_TOKEN   an API token with only "Cloudflare Pages: Edit"
+        #   variable CLOUDFLARE_ACCOUNT_ID  from the dashboard URL (not a secret)
+        #   variable CLOUDFLARE_PROJECT     the Pages project name
+        # If any is missing the step is skipped and the publish still succeeds.
+        if: success()
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: ${{ vars.CLOUDFLARE_PROJECT }}
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          KEEP_STAGING: "5"
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ] || [ -z "$CF_PROJECT" ]; then
+            echo "Cloudflare settings not configured — skipping staging preview cleanup."
+            exit 0
+          fi
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$CF_PROJECT/deployments"
+          # Gather every `staging`-branch preview across all pages, keep the
+          # KEEP_STAGING newest, delete the rest. Production (`main`) and other
+          # branches' previews never match branch=="staging", so they are untouched.
+          all=$(mktemp); echo "[]" > "$all"
+          for page in $(seq 1 50); do
+            resp=$(curl -fsS -H "Authorization: Bearer $CF_API_TOKEN" "$api?per_page=100&page=$page")
+            [ "$(echo "$resp" | jq '.result | length')" -eq 0 ] && break
+            echo "$resp" | jq '[.result[] | select(.deployment_trigger.metadata.branch=="staging") | {id, created_on}]' > "$all.page"
+            jq -s 'add' "$all" "$all.page" > "$all.merged" && mv "$all.merged" "$all"
+          done
+          total=$(jq 'length' "$all")
+          to_delete=$(jq -r --argjson keep "$KEEP_STAGING" 'sort_by(.created_on) | reverse | .[$keep:] | .[].id' "$all")
+          echo "staging previews: $total found, keeping newest $KEEP_STAGING."
+          deleted=0
+          for id in $to_delete; do
+            if curl -fsS -X DELETE -H "Authorization: Bearer $CF_API_TOKEN" "$api/$id?force=true" >/dev/null; then
+              echo "deleted staging deployment $id"; deleted=$((deleted + 1))
+            else
+              echo "could not delete $id — skipping"
+            fi
+          done
+          echo "Pruned $deleted stale staging preview deployment(s)."
