@@ -65,7 +65,7 @@ escaping and URL helpers, analytics (`track`), hash routing (`navigate`,
 `routeFromHash`), saved sessions, date and time-zone logic (`eventDayFor`,
 `slotLive`), branding (`applyBranding`, `renderSponsors`), calendar export
 (`googleCalUrl`, `buildICS`), the schedule renderers (`renderScheduleView`,
-`cardHTML`, `gridLayout`, `gridHTML`), the detail and speaker views, and data
+`cardHTML`, `gridLayout`, `gridHTML`, with format options from `fmtOpt`), the detail and speaker views, and data
 loading (`loadBakedData`, `getStr`).
 
 ## Rules
@@ -115,7 +115,9 @@ These are enforced by the tests where they can be. Do not weaken them.
   that speaker. Names must match exactly.
 - `Format` values that are not in `filters` still render; they just have no
   filter chip.
-- `Format: Coworking` entries for one day fold into a single card.
+- Entries of a `daily` format (the sample's `Coworking`) fold into one card per
+  day, and concurrent same-room entries of a `group` format (the sample's
+  `Show & Tell`) fold into one card. Both are set under `formats` in the config.
 - `data.json` is a snapshot. It changes only when someone re-bakes or edits it.
 - The "happening now" state follows `timeZone` in the config, not the
   visitor's clock.

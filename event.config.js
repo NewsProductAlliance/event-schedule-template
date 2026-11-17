@@ -37,6 +37,24 @@ window.EVENT_CONFIG = {
   // Session formats shown as filter chips. Each must match the `Format` value in your data.
   filters: ['Keynote', 'Interactive Workshop', 'Masterclass', 'Panel', 'Show & Tell', 'Side Events'],
 
+  // Optional. How each session format looks and behaves, keyed by its `Format` value.
+  //   style  chip color: 'primary', 'secondary', 'light', 'soft', 'dark', 'accent',
+  //          'accent-soft', 'neutral' or 'muted'. All follow `theme` except 'neutral'.
+  //          Formats not listed here get a plain chip.
+  //   group  true: concurrent sessions of this format in the same room collapse into
+  //          one card, such as a run of lightning talks. Its filter chip lists them.
+  //   daily  true: a day's sessions of this format merge into one card showing their
+  //          hours, placed by the time slot when it opens, such as coworking.
+  formats: {
+    'Keynote': { style: 'primary' },
+    'Panel': { style: 'light' },
+    'Interactive Workshop': { style: 'secondary' },
+    'Masterclass': { style: 'dark' },
+    'Show & Tell': { style: 'accent', group: true },
+    'Side Events': { style: 'accent' },
+    'Coworking': { style: 'muted', daily: true },
+  },
+
   // Column order for the Grid view. Rooms not listed appear after these.
   rooms: ['Main Hall', 'Room 201', 'Room 202', 'Room 105', 'Terrace', 'Lobby'],
 

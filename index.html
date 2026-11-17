@@ -159,18 +159,15 @@ nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 2rem
 .card-head-row .session-title{margin:0}
 .cowork-hours{font-size:.82rem;color:var(--dark-teal);font-weight:600;margin-top:.35rem}
 .type-chip{display:inline-flex;align-items:center;gap:.22rem;padding:.18rem .58rem;border-radius:var(--rpill);font-size:.67rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-family:'Inter',sans-serif}
-.tc-keynote{background:color-mix(in srgb,var(--blue-teal) 15%,#fff);color:color-mix(in srgb,var(--blue-teal) 75%,#000)}
-.tc-panel{background:color-mix(in srgb,var(--sky) 25%,#fff);color:color-mix(in srgb,var(--dark-teal) 90%,#000)}
-.tc-workshop{background:color-mix(in srgb,var(--blue-teal) 10%,transparent);color:color-mix(in srgb,var(--blue-teal) 78%,#000)}
-.tc-masterclass{background:color-mix(in srgb,var(--dark-teal) 10%,transparent);color:color-mix(in srgb,var(--dark-teal) 75%,#000)}
-.tc-discussion{background:color-mix(in srgb,var(--sky) 15%,transparent);color:color-mix(in srgb,var(--blue-teal) 72%,#000)}
-.tc-networking{background:color-mix(in srgb,var(--red) 8%,transparent);color:color-mix(in srgb,var(--red) 80%,#000)}
-.tc-showtell{background:color-mix(in srgb,var(--red) 10%,transparent);color:color-mix(in srgb,var(--red) 70%,#000)}
-.tc-hackathon{background:color-mix(in srgb,var(--charcoal) 8%,#fff);color:var(--charcoal)}
-.tc-break{background:#f0f0f0;color:#666}
-.tc-lunchpanel{background:color-mix(in srgb,var(--sky) 25%,#fff);color:color-mix(in srgb,var(--dark-teal) 90%,#000)}
-.tc-lunchworkshop{background:color-mix(in srgb,var(--blue-teal) 10%,transparent);color:color-mix(in srgb,var(--blue-teal) 78%,#000)}
-.tc-cowork{background:color-mix(in srgb,var(--sky) 12%,transparent);color:var(--muted)}
+.fmt-primary{background:color-mix(in srgb,var(--blue-teal) 15%,#fff);color:color-mix(in srgb,var(--blue-teal) 75%,#000)}
+.fmt-secondary{background:color-mix(in srgb,var(--blue-teal) 10%,transparent);color:color-mix(in srgb,var(--blue-teal) 78%,#000)}
+.fmt-light{background:color-mix(in srgb,var(--sky) 25%,#fff);color:color-mix(in srgb,var(--dark-teal) 90%,#000)}
+.fmt-soft{background:color-mix(in srgb,var(--sky) 15%,transparent);color:color-mix(in srgb,var(--blue-teal) 72%,#000)}
+.fmt-dark{background:color-mix(in srgb,var(--dark-teal) 10%,transparent);color:color-mix(in srgb,var(--dark-teal) 75%,#000)}
+.fmt-accent{background:color-mix(in srgb,var(--red) 10%,transparent);color:color-mix(in srgb,var(--red) 70%,#000)}
+.fmt-accent-soft{background:color-mix(in srgb,var(--red) 8%,transparent);color:color-mix(in srgb,var(--red) 80%,#000)}
+.fmt-neutral{background:#f0f0f0;color:#666}
+.fmt-muted{background:color-mix(in srgb,var(--sky) 12%,transparent);color:var(--muted)}
 
 
 .bookmark-btn{width:26px;height:26px;border:none;background:none;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:5px;transition:color .15s;padding:0}
@@ -401,7 +398,14 @@ function spSlug(key){
   return SPEAKERS[key] ? key : (SP_MAP[key] || key);
 }
 
-const TC={Keynote:"tc-keynote",Panel:"tc-panel","Interactive Workshop":"tc-workshop",Masterclass:"tc-masterclass","Group Discussion":"tc-discussion","Show & Tell":"tc-showtell",Break:"tc-break","Coworking Space":"tc-cowork",Coworking:"tc-cowork","Side Events":"tc-showtell",Hackathon:"tc-hackathon",Lunch:"tc-break"};
+// Session formats, from `formats` in event.config.js, keyed by the trimmed,
+// lower-cased `Format` value. style → chip color; group/daily → card behavior.
+const FMT_STYLES=['primary','secondary','light','soft','dark','accent','accent-soft','neutral','muted'];
+const FORMATS=Object.fromEntries(Object.entries(CONFIG.formats||{}).map(([k,v])=>[k.trim().toLowerCase(),v||{}]));
+function fmtOpt(type){ return FORMATS[String(type||'').trim().toLowerCase()]||{}; }
+function fmtClass(type){ const st=fmtOpt(type).style; return FMT_STYLES.includes(st)?'fmt-'+st:''; }
+function fmtGroup(type){ return !!type && fmtOpt(type).group===true; }
+function fmtDaily(type){ return !!type && fmtOpt(type).daily===true; }
 let S = [];
 
 /* ─── STATE ─── */
@@ -916,8 +920,8 @@ function cardNote(s){ return CARD_NOTES[String(s.title||'').trim().toLowerCase()
 function cardHTML(s){
   const isSaved=saved.has(s.id);
   const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>`;
-  // Layout scales with speaker count: <4 → single inline row, 4+ → 2 cols, Show & Tell (many) → 3 cols.
-  const rowCls = 'speaker-row' + (s.type==='Show & Tell'?' cols-3':(s.sp.length<4?' inline':''));
+  // Layout scales with speaker count: <4 → single inline row, 4+ → 2 cols, grouped formats (many) → 3 cols.
+  const rowCls = 'speaker-row' + (fmtGroup(s.type)?' cols-3':(s.sp.length<4?' inline':''));
   const spRow = s.sp.length?`<div class="${rowCls}" style="margin-top:.55rem">${s.sp.map(speakerPill).join('')}</div>`:'';
   if(!s.type){   // no type: title + bookmark on one row (no empty-chip gap), speakers below
     return `<div class="session-card" onclick="navigate('session','${s.id}')">
@@ -930,7 +934,7 @@ function cardHTML(s){
   }
   return `<div class="session-card" onclick="navigate('session','${s.id}')">
     <div class="card-top">
-      <span class="type-chip ${TC[s.type]||''}">${esc(s.type)}</span>
+      <span class="type-chip ${fmtClass(s.type)}">${esc(s.type)}</span>
       ${saveBtn}
     </div>
     <h3 class="session-title">${esc(s.title)}</h3>
@@ -943,7 +947,7 @@ function cardHTML(s){
 // collapse into one card with a compact list, so the timeline stays short.
 function groupCardHTML(items){
   const types=[...new Set(items.map(s=>s.type).filter(Boolean))];
-  const chip = types.length===1 ? `<span class="type-chip ${TC[types[0]]||''}">${esc(types[0])}</span>` : '';
+  const chip = types.length===1 ? `<span class="type-chip ${fmtClass(types[0])}">${esc(types[0])}</span>` : '';
   return `<div class="session-card group-card">
     ${chip?`<div class="card-top">${chip}</div>`:''}
     ${roomLine(items[0]&&items[0].room)}
@@ -959,28 +963,29 @@ function groupCardHTML(items){
     </div>
   </div>`;
 }
-// In the general program view, a room-slot full of Show & Tell lightning talks
-// collapses to ONE card (like a single session) showing all their speakers;
-// tapping it opens the Show & Tell filter where the talks are listed individually.
-function showTellCard(items){
+// In the general program view, a room-slot full of sessions of a `group` format
+// (such as lightning talks) collapses to ONE card showing all their speakers;
+// tapping it opens that format's filter, where the talks are listed individually.
+function groupedFormatCard(items){
+  const type=items[0].type;
   const sps=[...new Set(items.flatMap(s=>s.sp))];
   const recs=[...new Set(items.map(s=>s.rec))];
   const pills=sps.length?`<div class="speaker-row cols-3" style="margin-top:.55rem">${sps.map(speakerPill).join('')}</div>`:'';
-  return `<div class="session-card" onclick="setType('Show & Tell')">
-    <div class="card-top"><span class="type-chip ${TC['Show & Tell']||''}">Show &amp; Tell</span></div>
-    <h3 class="session-title">Show &amp; Tell</h3>
+  return `<div class="session-card" data-type="${esc(type)}" onclick="setType(this.dataset.type)">
+    <div class="card-top"><span class="type-chip ${fmtClass(type)}">${esc(type)}</span></div>
+    <h3 class="session-title">${esc(type)}</h3>
     ${roomLine(items[0]&&items[0].room)}
-    ${recs.length===1?recLine({rec:recs[0],type:'Show & Tell'},'session-rec'):''}
+    ${recs.length===1?recLine({rec:recs[0],type},'session-rec'):''}
     ${pills}
   </div>`;
 }
-// A coworking space entry: shown once per day with its full hours as text.
-function coworkCardHTML(s){
+// A `daily` format entry (such as coworking): shown once per day with its full hours as text.
+function dailyCardHTML(s){
   const isSaved=saved.has(s.id);
   const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>`;
   const clickable = s.desc || s.sp.length;
   return `<div class="session-card"${clickable?` onclick="navigate('session','${s.id}')"`:''}>
-    <div class="card-top"><span class="type-chip ${TC['Coworking']||''}">Coworking</span>${saveBtn}</div>
+    <div class="card-top"><span class="type-chip ${fmtClass(s.type)}">${esc(s.type)}</span>${saveBtn}</div>
     <h3 class="session-title">${esc(s.title)}</h3>
     <p class="cowork-hours">${esc(s.timeText)}${s.room?` · ${esc(roomLabel(s.room))}`:''}</p>
   </div>`;
@@ -1050,7 +1055,7 @@ function gridHTML(list, day){
     // As many title lines as the cell's height leaves room for (1 row ≈ 25.6px, a line ≈ 15.6px).
     const lines=Math.max(1, Math.floor(((c.rowEnd-c.rowStart)*25.6-4-13-14)/15.6));
     const pos=`grid-column:${c.col+2};grid-row:${c.rowStart+2} / ${c.rowEnd+2}`;
-    const cls=`sgrid-cell ${TC[type]||''}${live?' is-live':''}`;
+    const cls=`sgrid-cell ${fmtClass(type)}${live?' is-live':''}`;
     if(c.items.length>1){
       const label=type||'Sessions';
       out+=`<div class="${cls}" style="${pos}" data-type="${esc(type)}" onclick="openGridGroup(this.dataset.type)" title="${esc(label)}">
@@ -1105,16 +1110,17 @@ function renderScheduleContent(){
   const buildBlock = (key, grp, live) => {
     const [time,ampm,end]=key.split('|');
     const talks=grp.filter(s=>!s.block), blks=grp.filter(s=>s.block);
-    // Group concurrent talks in the SAME room (a sequence like Show & Tell) into one card.
+    // Group concurrent talks in the SAME room (a sequence like lightning talks) into one card.
     const byRoom=new Map();
     talks.forEach(s=>{ const r=s.room||('_'+s.id); if(!byRoom.has(r)) byRoom.set(r,[]); byRoom.get(r).push(s); });
     let cards='';
     byRoom.forEach(items=>{
       if(items.length>1){
-        // A room full of Show & Tell talks collapses to one card in the general
-        // view; under the Show & Tell filter it stays expanded as a list.
-        cards += (activeType!=='Show & Tell' && items.every(s=>s.type==='Show & Tell'))
-          ? showTellCard(items) : groupCardHTML(items);
+        // A room full of one `group` format collapses to one card in the general
+        // view; under that format's filter it stays expanded as a list.
+        const t=items[0].type;
+        cards += (fmtGroup(t) && activeType!==t && items.every(s=>s.type===t))
+          ? groupedFormatCard(items) : groupCardHTML(items);
       } else {
         cards += cardHTML(items[0]);
       }
@@ -1134,20 +1140,21 @@ function renderScheduleContent(){
   const today=eventDayFor(new Date());
   DAY_META.forEach(({day,name,date})=>{
     const ds=f.filter(s=>s.day===day); if(!ds.length) return;
-    // Coworking shows once per day as its own card (with full hours), placed right
-    // next to the time slot when it (next) opens, rather than mixed into a time slot.
-    const cowork=ds.filter(s=>s.type==='Coworking'), rest=ds.filter(s=>s.type!=='Coworking');
-    let coworkHTML='', coworkRanges=[];
-    if(cowork.length){
-      // A day's coworking blocks combine into ONE card: "9:00 AM – 12:00 PM and 1:30 PM – 6:00 PM".
-      const ranges=cowork.map(s=>{
+    // Each `daily` format (such as coworking) shows once per day as its own card
+    // with its full hours, placed right next to the time slot when it (next)
+    // opens, rather than mixed into a time slot.
+    const rest=ds.filter(s=>!fmtDaily(s.type));
+    const dailyTypes=[...new Set(ds.filter(s=>fmtDaily(s.type)).map(s=>s.type))];
+    const dailyCards=dailyTypes.map(type=>{
+      const entries=ds.filter(s=>s.type===type);
+      // A day's entries combine into ONE card: "9:00 AM – 12:00 PM and 1:30 PM – 6:00 PM".
+      const ranges=entries.map(s=>{
         const t=parseTimeRange(s.timeText);
         return t ? {min:timeToMinutes(t.time,t.ampm), end:t.end?timeToMinutes(...t.end.split(' ')):99999, label:`${t.time} ${t.ampm}${t.end?` – ${t.end}`:''}`} : {min:99999, end:99999, label:s.timeText};
       }).sort((a,b)=>a.min-b.min);
-      coworkRanges=ranges;
-      const merged={...cowork[0], timeText: ranges.map(r=>r.label).join(' and ')};
-      coworkHTML=`<div class="concurrent-grid" style="margin:1.25rem 0">${coworkCardHTML(merged)}</div>`;
-    }
+      const merged={...entries[0], timeText: ranges.map(r=>r.label).join(' and ')};
+      return {ranges, html:`<div class="concurrent-grid" style="margin:1.25rem 0">${dailyCardHTML(merged)}</div>`};
+    });
     let groups=[...groupTime(rest)];
     // On today's day, start at the slot happening now: finished slots fold behind a toggle.
     // "All days" always shows the full program.
@@ -1160,12 +1167,11 @@ function renderScheduleContent(){
     }
     const blocks=groups.map(([k,g])=>buildBlock(k,g,isToday&&slotLive(k,clock.min)));
     let body;
-    if(coworkHTML && blocks.length){
-      const idx=coworkSlotIndex(groups.map(([k])=>k), coworkRanges, isToday?clock.min:null);
-      body=blocks.slice(0,idx+1).join('') + coworkHTML + blocks.slice(idx+1).join('');
-    } else {
-      body=coworkHTML + blocks.join('');
-    }
+    // Slot index -1 puts a daily card before every slot.
+    const keys=groups.map(([k])=>k);
+    const after=dailyCards.map(c=>({...c, idx: blocks.length ? coworkSlotIndex(keys, c.ranges, isToday?clock.min:null) : -1}));
+    body=after.filter(c=>c.idx<0).map(c=>c.html).join('')
+      + blocks.map((b,i)=>b + after.filter(c=>c.idx===i).map(c=>c.html).join('')).join('');
     body=pastHTML + body;
     html+=`<section class="day-section" id="day-${day}">
       <div class="day-header"><div><div class="day-title">${esc(name)}</div><div class="day-date">${esc(date)}</div></div></div>
@@ -1186,8 +1192,8 @@ function renderDetailView(id){
   const speakerEntries=s.sp.map(k=>({slug:spSlug(k), p:SP(k)})).filter(x=>x.p);
   const dm=DAY_META.find(d=>d.day===s.day);
   const dayLabel=dm?`${dm.name}, ${dm.date}`:'';
-  // Coworking spans two ranges — show its full hours string, not just the parsed first range.
-  const timeDisplay = (s.type==='Coworking' && s.timeText) ? s.timeText : (s.time?`${s.time} ${s.ampm}${s.end?` – ${s.end}`:''}`:'');
+  // A daily format can span two ranges — show its full hours string, not just the parsed first range.
+  const timeDisplay = (fmtDaily(s.type) && s.timeText) ? s.timeText : (s.time?`${s.time} ${s.ampm}${s.end?` – ${s.end}`:''}`:'');
 
   document.getElementById('main-view').innerHTML=`
     <div class="detail-view">
@@ -1197,7 +1203,7 @@ function renderDetailView(id){
       </button>
 
       <div class="detail-header">
-        ${s.type?`<span class="type-chip ${TC[s.type]||''}">${esc(s.type)}</span>`:''}
+        ${s.type?`<span class="type-chip ${fmtClass(s.type)}">${esc(s.type)}</span>`:''}
         <h1 class="detail-title">${esc(s.title)}</h1>
         ${(timeDisplay||s.room||dayLabel||s.cap||s.rec)?`<div class="detail-meta">
           ${timeDisplay?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(timeDisplay)}</span>`:''}
@@ -1381,7 +1387,7 @@ function renderSpeakerView(slug){
               ? sessions.map(s=>{
                   const when=sessionWhen(s);
                   return `<div class="session-mini" onclick="navigate('session','${s.id}')">
-                    ${s.type?`<span class="type-chip ${TC[s.type]||''}">${esc(s.type)}</span>`:''}
+                    ${s.type?`<span class="type-chip ${fmtClass(s.type)}">${esc(s.type)}</span>`:''}
                     <div class="session-mini-info">
                       <div class="session-mini-title">${esc(s.title)}</div>
                       ${when?`<div class="session-mini-meta">${esc(when)}</div>`:''}
