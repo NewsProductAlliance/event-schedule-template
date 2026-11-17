@@ -88,10 +88,24 @@ To update content from GitHub, add `AIRTABLE_TOKEN` as a repository secret and `
 
 ## Deploying
 
-Upload the project folder to any static host. There's no build command, and the output directory is the project root.
+This site is designed to be served from **Cloudflare Pages**, connected to your GitHub repository. Pages builds `main` as production and every other branch as a preview, and the two Airtable workflows depend on that: **Bake → staging** writes to a `staging` branch so you can review it at a preview URL before **Publish staging → live** copies it to `main`. Any static host works for the site itself, but only a host with branch previews gives you the review step.
 
-- **Cloudflare Pages or Netlify:** connect your repository. Both read the cache rules in `_headers`.
-- **GitHub Pages:** in **Settings → Pages**, deploy from the `main` branch.
+### Cloudflare Pages
+
+1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick your repository.
+2. Build settings: framework preset **None**, build command **empty**, build output directory **`/`**. Production branch **`main`**.
+3. Save and deploy. Production is at `https://<project>.pages.dev`. Preview deployments are on by default for all other branches, so the staging branch appears at `https://staging.<project>.pages.dev` after the first bake.
+4. Add your own domain under **Custom domains**. Cloudflare gives you the CNAME record to create at your DNS provider.
+5. Cache rules come from `_headers`: `index.html`, `data.json` and `event.config.js` are revalidated on every load, so a publish shows up without a hard reload, while headshots are cached for a year.
+
+If people outside your team must not see unannounced sessions, put the staging preview behind **Cloudflare Access** (Zero Trust → Access → Applications, self-hosted, matching `staging.<project>.pages.dev`). Production stays public.
+
+**Optional cleanup.** Every bake makes a new staging preview and Cloudflare keeps them all. The publish workflow can delete old ones, keeping the newest five, when you add three settings to the repository: a `CLOUDFLARE_API_TOKEN` secret (a Cloudflare API token with the single permission **Cloudflare Pages: Edit**), and two variables, `CLOUDFLARE_ACCOUNT_ID` (shown in the dashboard URL) and `CLOUDFLARE_PROJECT` (the Pages project name). Without them the step is skipped and the publish still works.
+
+### Other hosts
+
+- **Netlify:** connect the repository with no build command and publish directory `/`. Turn on branch deploys for `staging`. Netlify also reads `_headers`.
+- **GitHub Pages:** in **Settings → Pages**, deploy from `main`. The site works, but GitHub Pages does not build other branches, so the staging branch has no preview. You can still run both workflows and review the `staging` branch's `data.json` on GitHub before publishing. `_headers` is ignored.
 
 ## Tests
 

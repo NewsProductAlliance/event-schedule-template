@@ -3,8 +3,10 @@ name: Bake → staging
 # Step 1 of 2 in the content publish flow (optional: only for Airtable users).
 #
 # Click "Run workflow" in the Actions tab. This bakes the latest Airtable content
-# onto the `staging` branch. If your host builds branch previews, check it there.
-# When you're happy, run "Publish staging → live". Nothing here touches the live site.
+# onto the `staging` branch. Cloudflare Pages then builds a preview of that branch
+# at https://staging.<project>.pages.dev (see "Deploying" in the README). Open it
+# and check the change looks right. When you're happy, run "Publish staging → live".
+# Nothing here touches the live site.
 #
 # Requires the AIRTABLE_TOKEN repository secret (a read-only token scoped to your
 # base) and the AIRTABLE_BASE_ID repository variable.
@@ -57,4 +59,4 @@ jobs:
           git add data.json assets/headshots
           git commit -m "Bake Airtable snapshot for review ($(date -u +%Y-%m-%dT%H:%MZ))"
           git push --force origin staging
-          echo "Pushed to staging. Review your preview, then run 'Publish staging → live'."
+          echo "Pushed to staging. Review it at https://staging.<project>.pages.dev, then run 'Publish staging → live'."
