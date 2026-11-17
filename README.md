@@ -122,10 +122,21 @@ node --test
 - **External resources:** if you add a new script, font, or API, update the `Content-Security-Policy` tag in `index.html`, or the browser will block it.
 - **Your content:** the license covers this code. You're responsible for having the rights to any photos, logos, and text you add.
 
-## Contributing
+## Support
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+This template is released as-is. We share it so other events can use it, but we can't promise to answer issues, review pull requests, or help with your setup. Fork it and make it your own.
+
+If you find a bug or a security problem, you're still welcome to tell us: see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## Credits
+
+Built by the [News Product Alliance](https://newsproduct.org), a nonprofit that supports people who build news products, for its annual Summit.
+
+Initial contributors:
+
+- [Samanta Leguizamón](https://www.linkedin.com/in/samanta-leguizam%C3%B3n/)
+- [Scott Klein](https://www.linkedin.com/in/kleinmatic/)
 
 ## License
 
-[MIT](LICENSE). Originally built by the [News Product Alliance](https://newsproduct.org) for its Summit.
+[MIT](LICENSE). Copyright (c) 2026 News Product Alliance.
