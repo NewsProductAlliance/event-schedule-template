@@ -2,6 +2,8 @@
 
 Thanks for helping improve this template.
 
+This project is released as-is. We read issues and pull requests when we can, but we can't promise a reply, a review, or a merge.
+
 ## Before you open a pull request
 
 - Keep the project dependency-free: no frameworks, build steps, or npm packages.
