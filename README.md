@@ -57,7 +57,7 @@ The `id` must be unique and stay the same, because saved sessions and shared lin
 |---|---|---|
 | `Title` | Yes | |
 | `Day` | Yes | A date (`2030-05-14`), day number (`1`), or weekday in your `locale` (`Tuesday`) |
-| `Time` | Yes | Use 12-hour format: `09:00 AM - 10:15 AM` |
+| `Time` | Yes | 12-hour (`09:00 AM - 10:15 AM`) or 24-hour (`09:00 - 10:15`). How it's shown follows `timeFormat` |
 | `Format` | No | Match a value from `filters` in `event.config.js`. Leave it empty, with no description or speakers, for a slim row such as a break |
 | `Room` | No | |
 | `Speaker Form` | No | Speaker names, separated by commas |
@@ -117,7 +117,45 @@ node --test
 
 ## Good to know
 
-- **Language:** day and date labels follow `locale` in `event.config.js`. Other interface text is in English, inside `index.html`.
+- **Language:** day names and dates follow `locale` in `event.config.js`, and times follow `timeFormat` (or the locale). Interface text is English by default; translate any of it under `strings` in `event.config.js`. A complete Spanish set is below. Session content comes from your data, in whatever language you write it.
+
+<details>
+<summary>Spanish <code>strings</code>, ready to paste into <code>event.config.js</code></summary>
+
+```js
+  strings: {
+    pageTitle: '{event} — Sesiones y ponentes',
+    sessions: 'Sesiones', speakers: 'Ponentes', mySaved: 'Mis guardadas',
+    allDays: 'Todos los días', all: 'Todas', search: 'Buscar sesiones, ponentes, salas…',
+    layout: 'Vista', list: 'Lista', grid: 'Cuadrícula', clearFilter: 'Quitar filtro',
+    recordedLegend: 'indica las sesiones que se grabarán', recorded: 'Esta sesión se grabará',
+    save: 'Guardar sesión', unsave: 'Quitar de guardadas', saved: 'Sesión guardada',
+    now: 'Ahora', dayTBD: 'Día por confirmar', room: 'Sala {n}', talks: ['{n} charla', '{n} charlas'],
+    showEarlier: ['Ver {n} franja anterior', 'Ver {n} franjas anteriores'],
+    hideEarlier: ['Ocultar {n} franja anterior', 'Ocultar {n} franjas anteriores'],
+    noResults: 'No encontramos sesiones', noResultsHint: 'Prueba con otro filtro u otra búsqueda.',
+    savedNote: 'Las sesiones guardadas quedan solo en este dispositivo. Para verlas en otro, guárdalas también allí.',
+    addAllSaved: ['Añadir {n} sesión guardada al calendario (.ics)', 'Añadir las {n} guardadas al calendario (.ics)'],
+    noSaved: 'No tienes sesiones guardadas', noSavedIn: 'No tienes sesiones guardadas en {format}',
+    noSavedHint: 'Toca el marcador de una sesión para guardarla aquí.',
+    comingSoon: 'Próximamente', comingSoonHint: 'Pronto anunciaremos las sesiones de {format}.',
+    backToSessions: 'Volver a las sesiones', backToSpeakers: 'Volver a los ponentes',
+    aboutSession: 'Sobre esta sesión', about: 'Biografía', capacity: 'Cupo: {n}',
+    addToCalendar: 'Añadir al calendario', googleCalendar: 'Google Calendar', downloadIcs: 'Descargar .ics',
+    quickLinks: 'Accesos rápidos', allSessions: 'Todas las sesiones', allSpeakers: 'Todos los ponentes',
+    speakerCount: ['{n} ponente en {event}.', '{n} ponentes en {event}.'],
+    speaker: 'Ponente', noBio: 'Biografía próximamente.', noSessions: 'Aún no hay sesiones.',
+    loading: 'Cargando la agenda…', loadError: 'No pudimos cargar la agenda',
+    loadErrorHint: 'Hubo un problema al cargar data.json. Revisa que el archivo exista y sea JSON válido, y vuelve a intentarlo.',
+    technicalDetails: 'Detalles técnicos', tryAgain: 'Reintentar',
+    cookieLabel: 'Aviso de cookies',
+    cookieText: 'Al usar este sitio aceptas el uso de cookies. Las usamos para que el sitio funcione bien y para entender cómo se usa.',
+    cookieAccept: 'Aceptar', registration: 'Registro',
+  },
+```
+
+Also set `locale: 'es-CO'` (or your country) and, if you like, `timeFormat: '24h'`.
+</details>
 - **Privacy:** Google Analytics and the cookie notice stay off until you add a measurement ID. The page loads fonts from Google Fonts. If your event needs a stricter privacy policy, host the fonts yourself.
 - **External resources:** if you add a new script, font, or API, update the `Content-Security-Policy` tag in `index.html`, or the browser will block it.
 - **Your content:** the license covers this code. You're responsible for having the rights to any photos, logos, and text you add.

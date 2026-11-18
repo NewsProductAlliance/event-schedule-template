@@ -34,6 +34,16 @@ function extractFn(name) {
   return html.slice(start, i);
 }
 
+// Interface text and clock helpers, for tests of functions that call t() or clockLabel().
+function i18nSrc(config = {}) {
+  const from = html.indexOf('const STRINGS_DEFAULT=');
+  const to = html.indexOf('function t(');
+  return `const CONFIG=${JSON.stringify(config)};const LOCALE=CONFIG.locale||'en-US';\n`
+    + html.slice(from, to) + extractFn('t') + '\n'
+    + html.match(/const USE_24H =[\s\S]*?\)\(\);\n/)[0]
+    + extractFn('timeToMinutes') + '\n' + extractFn('clockLabel') + '\n' + extractFn('endLabel') + '\n' + extractFn('rangeLabel') + '\n';
+}
+
 const { esc, httpUrl } = new Function(
   `${extractFn('esc')}\n${extractFn('httpUrl')}\nreturn { esc, httpUrl };`
 )();
@@ -128,14 +138,21 @@ test('parseDay() resolves weekday names, dates, and day numbers from the configu
     { day: 2, ymd: '2030-05-15', name: 'Wednesday' },
     { day: 3, ymd: '2030-05-21', name: 'Tuesday' },
   ];
-  const parse = new Function('DAY_META', `${extractFn('parseDay')}
-return parseDay;`)(DAY_META);
+  const make = (locale) => new Function('DAY_META', 'LOCALE', `${extractFn('dayLabels')}\n${extractFn('parseDay')}
+return parseDay;`)(DAY_META, locale);
+  const parse = make('en-US');
   assert.equal(parse('Tuesday'), 1);
   assert.equal(parse('Wednesday'), 2);
   assert.equal(parse('2030-05-21'), 3, 'an exact date beats a repeated weekday');
   assert.equal(parse('2'), 2);
   assert.equal(parse('Friday'), 0);
   assert.equal(parse(''), 0);
+  // With a Spanish locale, Spanish weekdays work and English ones still do.
+  const es = make('es-CO');
+  assert.equal(es('Miércoles'), 2);
+  assert.equal(es('miercoles'), 2);
+  assert.equal(es('Wednesday'), 2);
+  assert.equal(es('2030-05-21'), 3);
 });
 
 test('parseTimeRange() parses a 12-hour range', () => {
@@ -221,7 +238,7 @@ test('prose links (descriptions/bios) use the brand color, not default link blue
 // ── My-saved per-device help note ────────────────────────────────────────────
 test('My-saved view shows a per-device help note gated on showSavedOnly', () => {
   assert.ok(html.includes('Saved sessions are stored on this device only'), 'expected the saved help note');
-  const i = html.indexOf('savedNote');
+  const i = html.indexOf('const savedNote');
   assert.notEqual(i, -1, 'expected a savedNote variable');
   assert.ok(html.slice(i, i + 60).includes('showSavedOnly'), 'note should be gated on showSavedOnly');
 });
@@ -234,7 +251,7 @@ test('empty "My saved" view shows a saved message, not "Coming soon"', () => {
   const seg = html.slice(i, i + 900);
   assert.ok(seg.includes('if(showSavedOnly)'), 'empty state should branch on showSavedOnly');
   assert.ok(
-    seg.indexOf('if(showSavedOnly)') < seg.indexOf('<h3>Coming soon</h3>'),
+    seg.indexOf('if(showSavedOnly)') < seg.indexOf("t('comingSoon')"),
     'showSavedOnly must be handled before the "Coming soon" branch',
   );
 });
@@ -329,7 +346,7 @@ test('config.local.js is gitignored', () => {
 // recState normalizes the Airtable `Recording` field; recLine renders a label
 // ONLY for recorded sessions (most aren't, so labelling those is noise).
 const { recState, recLine } = new Function(
-  `${extractFn('recState')}\n${html.slice(html.indexOf('const REC_SVG='), html.indexOf('// Only the recorded'))}\n${extractFn('recLine')}\nreturn { recState, recLine };`
+  `${i18nSrc()}${extractFn('esc')}\n${extractFn('recState')}\n${html.slice(html.indexOf('const REC_SVG='), html.indexOf('// Only the recorded'))}\n${extractFn('recLine')}\nreturn { recState, recLine };`
 )();
 
 test('recState() maps the Recording field to yes / no / unset', () => {
@@ -360,7 +377,7 @@ test('the speakers directory lists only speakers who have a session', () => {
   // must not show up in the directory (and the count must match the list).
   const fn = extractFn('renderSpeakersView');
   assert.match(fn, /Object\.keys\(SPEAKERS\)\.filter\(k=>!skip\.has\(k\) && spSessions\[k\]\)/);
-  assert.match(fn, /\$\{slugs\.length\} speakers presenting/);
+  assert.match(fn, /t\('speakerCount',\{n:slugs\.length/);
 });
 
 // ── Syntax check ─────────────────────────────────────────────────────────────
@@ -375,8 +392,8 @@ test('the inline application script compiles', () => {
 // buildICS: one calendar with a VEVENT per timed session (the "My saved" export).
 test('buildICS bundles every timed session into one calendar', () => {
   const buildICS = new Function(
-    `const DATES={1:'2030-05-14',2:'2030-05-15',3:'2030-05-16'};const VENUE='V';const EVENT_NAME='Demo';const EVENT_SLUG='demo';\n` +
-    ['timeToMinutes', 'toGCal', 'endToGCal', 'roomLabel', 'calDetails', 'buildICS'].map(extractFn).join('\n') +
+    `${i18nSrc()}const DATES={1:'2030-05-14',2:'2030-05-15',3:'2030-05-16'};const VENUE='V';const EVENT_NAME='Demo';const EVENT_SLUG='demo';\n` +
+    ['toGCal', 'endToGCal', 'roomLabel', 'calDetails', 'buildICS'].map(extractFn).join('\n') +
     '\nreturn buildICS;'
   )();
   const ics = buildICS([
@@ -452,7 +469,7 @@ return eventEyebrow;`);
 test('roomLine() shows the escaped room on schedule cards and is empty without one', () => {
   const ROOM_SVG = '<svg/>';
   const roomLine = new Function('ROOM_SVG',
-    `${extractFn('esc')}\n${extractFn('roomLabel')}\n${extractFn('roomLine')}\nreturn roomLine;`
+    `${i18nSrc()}${extractFn('esc')}\n${extractFn('roomLabel')}\n${extractFn('roomLine')}\nreturn roomLine;`
   )(ROOM_SVG);
   assert.equal(roomLine(''), '');
   assert.equal(roomLine(undefined), '');
@@ -524,7 +541,7 @@ test('gridLayout() places sessions on a rooms × 15-minute grid', () => {
     return m[0];
   }).join('\n');
   const { gridLayout, gridRooms, minutesLabel } = new Function(
-    `const CONFIG={rooms:['Main Hall','313']};\n${consts}\n${extractFn('timeToMinutes')}\n${extractFn('gridRooms')}\n${extractFn('gridLayout')}\n${extractFn('minutesLabel')}\nreturn { gridLayout, gridRooms, minutesLabel };`
+    `${i18nSrc({ rooms: ['Main Hall', '313'] })}${consts}\n${extractFn('gridRooms')}\n${extractFn('gridLayout')}\n${extractFn('minutesLabel')}\nreturn { gridLayout, gridRooms, minutesLabel };`
   )();
   const s = (id, room, time, ampm, end, type = 'Panel') => ({ id, room, time, ampm, end, type, title: id });
   const L = gridLayout([
