@@ -392,8 +392,8 @@ test('the inline application script compiles', () => {
 // buildICS: one calendar with a VEVENT per timed session (the "My saved" export).
 test('buildICS bundles every timed session into one calendar', () => {
   const buildICS = new Function(
-    `${i18nSrc()}const DATES={1:'2030-05-14',2:'2030-05-15',3:'2030-05-16'};const VENUE='V';const EVENT_NAME='Demo';const EVENT_SLUG='demo';\n` +
-    ['toGCal', 'endToGCal', 'roomLabel', 'calDetails', 'buildICS'].map(extractFn).join('\n') +
+    `${i18nSrc()}const DATES={1:'2030-05-14',2:'2030-05-15',3:'2030-05-16'};const VENUE='V';const EVENT_NAME='Demo';const EVENT_SLUG='demo';const TIME_ZONE='America/New_York';\n` +
+    ['venueClock', 'venueToUtc', 'toGCal', 'endToGCal', 'roomLabel', 'calDetails', 'buildICS'].map(extractFn).join('\n') +
     '\nreturn buildICS;'
   )();
   const ics = buildICS([
@@ -405,9 +405,10 @@ test('buildICS bundles every timed session into one calendar', () => {
   assert.equal(lines[0], 'BEGIN:VCALENDAR');
   assert.equal(lines.at(-1), 'END:VCALENDAR');
   assert.equal(lines.filter(l => l === 'BEGIN:VEVENT').length, 2, 'untimed sessions are skipped');
-  assert.ok(lines.includes('DTSTART:20300514T090000'));
-  assert.ok(lines.includes('DTEND:20300514T101500'));
-  assert.ok(lines.includes('DTSTART:20300516T133000'));
+  // Venue times (New York, UTC-4 in May) are written as UTC, so any device shows the right hour.
+  assert.ok(lines.includes('DTSTART:20300514T130000Z'));
+  assert.ok(lines.includes('DTEND:20300514T141500Z'));
+  assert.ok(lines.includes('DTSTART:20300516T173000Z'));
   assert.ok(lines.includes('SUMMARY:Hello\\, world\\; ok'), 'text values are ICS-escaped');
   assert.ok(lines.includes('UID:demo-a@event-schedule'));
   assert.ok(!ics.includes('No time yet'));
@@ -588,4 +589,14 @@ test('coworkSlotIndex() puts the coworking card by the slot when it (next) opens
   assert.equal(coworkSlotIndex(afterNoon, thu, at(18, 30)), 2);  // closed for the day: last
   assert.equal(coworkSlotIndex(['1:30|PM|2:30 PM'], [{ min: at(9, 0), end: at(13, 0) }], at(10, 0)), -1);  // earlier than every slot: top
   assert.equal(coworkSlotIndex([], thu, null), -1);
+});
+
+test('venueToUtc() converts venue time to UTC across time zones and DST', () => {
+  const make = (tz) => new Function(`const TIME_ZONE='${tz}';\n${extractFn('venueClock')}\n${extractFn('venueToUtc')}\nreturn venueToUtc;`)();
+  assert.equal(make('America/New_York')('2030-05-14', 9 * 60), '20300514T130000Z');   // EDT, UTC-4
+  assert.equal(make('America/New_York')('2030-01-14', 9 * 60), '20300114T140000Z');   // EST, UTC-5
+  assert.equal(make('America/Bogota')('2026-11-17', 18 * 60 + 30), '20261117T233000Z');
+  assert.equal(make('Europe/Madrid')('2030-05-14', 0), '20300513T220000Z');           // previous UTC day
+  assert.equal(make('Asia/Kolkata')('2030-05-14', 9 * 60), '20300514T033000Z');       // half-hour offset
+  assert.equal(make('UTC')('2030-05-14', 9 * 60 + 15), '20300514T091500Z');
 });
