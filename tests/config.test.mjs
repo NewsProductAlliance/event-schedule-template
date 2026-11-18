@@ -109,3 +109,58 @@ test('no format name is hardcoded in index.html logic', () => {
     assert.ok(!code.includes(`'${name}'`) && !code.includes(`"${name}"`), `${name} is hardcoded`);
   }
 });
+
+// ── Interface text and clock format ──────────────────────────────────────────
+function i18n(config = {}) {
+  const from = html.indexOf('const STRINGS_DEFAULT=');
+  const to = html.indexOf('function t(');
+  return new Function(`const CONFIG=${JSON.stringify(config)};const LOCALE=CONFIG.locale||'en-US';
+${html.slice(from, to)}${extractFn('t')}
+${html.match(/const USE_24H =[\s\S]*?\)\(\);\n/)[0]}
+${extractFn('timeToMinutes')}
+${extractFn('clockLabel')}
+${extractFn('endLabel')}
+${extractFn('rangeLabel')}
+${extractFn('parseTimeRange')}
+return { t, clockLabel, rangeLabel, parseTimeRange, STRINGS_DEFAULT };`)();
+}
+
+test('t() uses English by default and the config overrides any key', () => {
+  const en = i18n();
+  assert.equal(en.t('sessions'), 'Sessions');
+  assert.equal(en.t('talks', { n: 1 }), '1 talk');
+  assert.equal(en.t('talks', { n: 3 }), '3 talks');
+  assert.equal(en.t('pageTitle', { event: 'Demo' }), 'Demo — Sessions & Speakers');
+  const es = i18n({ locale: 'es-CO', strings: { sessions: 'Sesiones', talks: ['{n} charla', '{n} charlas'] } });
+  assert.equal(es.t('sessions'), 'Sesiones');
+  assert.equal(es.t('talks', { n: 1 }), '1 charla');
+  assert.equal(es.t('talks', { n: 4 }), '4 charlas');
+  assert.equal(es.t('speakers'), 'Speakers');                 // not overridden: English
+  assert.equal(es.t('comingSoonHint', { format: 'Panel' }), 'Panel sessions will be announced soon — check back shortly.');
+  assert.equal(en.t('no-such-key'), 'no-such-key');
+});
+
+test('times accept 24-hour input and show in the configured style', () => {
+  const en = i18n();
+  assert.deepEqual(en.parseTimeRange('09:00 - 10:15'), { time: '9:00', ampm: 'AM', end: '10:15 AM' });
+  assert.deepEqual(en.parseTimeRange('14:30–16:00'), { time: '2:30', ampm: 'PM', end: '4:00 PM' });
+  assert.deepEqual(en.parseTimeRange('12:00 - 13:30'), { time: '12:00', ampm: 'PM', end: '1:30 PM' });
+  assert.deepEqual(en.parseTimeRange('00:30'), { time: '12:30', ampm: 'AM', end: '' });
+  assert.deepEqual(en.parseTimeRange('09:00 AM - 10:15 AM'), { time: '9:00', ampm: 'AM', end: '10:15 AM' });
+  assert.equal(en.parseTimeRange('25:00 - 26:00'), null);
+  assert.equal(en.rangeLabel('2:30', 'PM', '4:00 PM'), '2:30 PM – 4:00 PM');   // en-US: 12-hour
+  const h24 = i18n({ timeFormat: '24h' });
+  assert.equal(h24.rangeLabel('2:30', 'PM', '4:00 PM'), '14:30 – 16:00');
+  assert.equal(h24.clockLabel('12:15', 'AM'), '00:15');
+  assert.equal(i18n({ locale: 'de-DE' }).clockLabel('9:05', 'PM'), '21:05');  // follows the locale
+  assert.equal(i18n({ locale: 'de-DE', timeFormat: '12h' }).clockLabel('9:05', 'PM'), '9:05 PM');
+});
+
+test('interface text is not hardcoded outside STRINGS_DEFAULT', () => {
+  const defaults = html.slice(html.indexOf('const STRINGS_DEFAULT='), html.indexOf('const STRINGS='));
+  const rest = html.replace(defaults, '');
+  for (const text of ['Back to sessions', 'No sessions found', 'Add to calendar', 'Quick links', 'My saved',
+    'Loading the latest schedule', 'This session will be recorded', 'Clear filter', 'Day TBD']) {
+    assert.ok(!rest.includes(text), `"${text}" is hardcoded; use t()`);
+  }
+});

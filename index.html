@@ -406,6 +406,58 @@ function fmtOpt(type){ return FORMATS[String(type||'').trim().toLowerCase()]||{}
 function fmtClass(type){ const st=fmtOpt(type).style; return FMT_STYLES.includes(st)?'fmt-'+st:''; }
 function fmtGroup(type){ return !!type && fmtOpt(type).group===true; }
 function fmtDaily(type){ return !!type && fmtOpt(type).daily===true; }
+// Interface text. English defaults; `strings` in event.config.js overrides any of them.
+// "{n}", "{event}" and "{format}" are filled in. A two-item list is [singular, plural].
+const STRINGS_DEFAULT={
+  pageTitle:'{event} — Sessions & Speakers',
+  sessions:'Sessions', speakers:'Speakers', mySaved:'My saved',
+  allDays:'All days', all:'All', search:'Search sessions, speakers, rooms…',
+  layout:'Layout', list:'List', grid:'Grid', clearFilter:'Clear filter',
+  recordedLegend:'denotes sessions that will be recorded', recorded:'This session will be recorded',
+  save:'Save session', unsave:'Unsave session', saved:'Session saved',
+  now:'Now', dayTBD:'Day TBD', room:'Room {n}', talks:['{n} talk','{n} talks'],
+  showEarlier:['Show {n} earlier time slot','Show {n} earlier time slots'],
+  hideEarlier:['Hide {n} earlier time slot','Hide {n} earlier time slots'],
+  noResults:'No sessions found', noResultsHint:'Try a different filter or search term.',
+  savedNote:'Saved sessions are stored on this device only. To see them on another device, save them there too.',
+  addAllSaved:['Add {n} saved session to calendar (.ics)','Add all {n} saved to calendar (.ics)'],
+  noSaved:'No saved sessions', noSavedIn:'No saved sessions in {format}', noSavedHint:'Tap the bookmark on a session to save it here.',
+  comingSoon:'Coming soon', comingSoonHint:'{format} sessions will be announced soon — check back shortly.',
+  backToSessions:'Back to sessions', backToSpeakers:'Back to all speakers', aboutSession:'About this session', about:'About',
+  capacity:'Capacity: {n}', addToCalendar:'Add to calendar', googleCalendar:'Google Calendar', downloadIcs:'Download .ics',
+  quickLinks:'Quick links', allSessions:'All sessions', allSpeakers:'All speakers',
+  speakerCount:['{n} speaker presenting at {event}.','{n} speakers presenting at {event}.'],
+  speaker:'Speaker', noBio:'No bio available yet.', noSessions:'No sessions listed yet.',
+  loading:'Loading the latest schedule…', loadError:"Couldn't load schedule",
+  loadErrorHint:'There was a problem loading data.json. Check that the file exists and is valid JSON, then try again.',
+  technicalDetails:'Technical details', tryAgain:'Try again',
+  cookieLabel:'Cookie notice', cookieText:'By using this website, you agree to our use of cookies. We use cookies to provide you with a great experience and to help our website run effectively.',
+  cookieAccept:'Accept',
+  // Title of the slim row that shows only its start time (an open-ended window).
+  registration:'Registration',
+};
+const STRINGS={...STRINGS_DEFAULT, ...(CONFIG.strings||{})};
+const PLURAL=(()=>{ try{ return new Intl.PluralRules(LOCALE); }catch(e){ return new Intl.PluralRules('en-US'); } })();
+function t(key, vars){
+  let v=STRINGS[key]; if(v==null) v=STRINGS_DEFAULT[key]; if(v==null) return key;
+  vars=vars||{};
+  if(Array.isArray(v)) v = PLURAL.select(Number(vars.n))==='one' ? v[0] : (v[1]??v[0]);
+  return String(v).replace(/\{(\w+)\}/g,(m,k)=>vars[k]!=null?String(vars[k]):m);
+}
+// Clock times. Sessions are stored as 12-hour parts ("9:00", "AM"); they are shown
+// in 12- or 24-hour style per `timeFormat` in the config, else per `locale`.
+const USE_24H = CONFIG.timeFormat ? CONFIG.timeFormat==='24h'
+  : (()=>{ try{ return ['h23','h24'].includes(new Intl.DateTimeFormat(LOCALE,{hour:'numeric'}).resolvedOptions().hourCycle); }catch(e){ return false; } })();
+function clockLabel(time, ampm){
+  if(!time) return '';
+  if(!USE_24H) return `${time} ${ampm}`.trim();
+  const m=timeToMinutes(time, ampm);
+  return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+}
+// "A and B" in the event's language.
+function listJoin(items){ try{ return new Intl.ListFormat(LOCALE,{type:'conjunction'}).format(items); }catch(e){ return items.join(', '); } }
+function endLabel(end){ return end ? clockLabel(...String(end).split(' ')) : ''; }
+function rangeLabel(time, ampm, end){ return time ? clockLabel(time,ampm)+(end?` – ${endLabel(end)}`:'') : ''; }
 let S = [];
 
 /* ─── STATE ─── */
@@ -519,8 +571,8 @@ function trackCal(id, method){ track('add_to_calendar', Object.assign({method}, 
 function showCookieBar(){
   if(typeof gtag!=='function' || readLS('event_cookie_consent', null)==='granted' || document.getElementById('cookie-bar')) return;
   const bar=document.createElement('div');
-  bar.id='cookie-bar'; bar.className='cookie-bar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Cookie notice');
-  bar.innerHTML='<span>By using this website, you agree to our use of cookies. We use cookies to provide you with a great experience and to help our website run effectively.</span><button type="button" onclick="acceptCookies()">Accept</button>';
+  bar.id='cookie-bar'; bar.className='cookie-bar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label',t('cookieLabel'));
+  bar.innerHTML=`<span>${esc(t('cookieText'))}</span><button type="button" onclick="acceptCookies()">${esc(t('cookieAccept'))}</button>`;
   document.body.appendChild(bar);
 }
 function acceptCookies(){
@@ -693,13 +745,13 @@ function renderSponsors(){
     (allies.length?`<div class="sponsors-allies"><span class="allies-label">${esc(sp.alliesLabel||'With thanks to')}</span><div class="allies-row">${allies.map(sponsorLogo).join('')}</div></div>`:'');
 }
 function applyBranding(){
-  const css={primary:'--blue-teal',dark:'--dark-teal',light:'--sky',accent:'--red',text:'--charcoal'}, t=CONFIG.theme||{};
-  Object.keys(css).forEach(k=>{ if(t[k]) document.documentElement.style.setProperty(css[k],t[k]); });
+  const css={primary:'--blue-teal',dark:'--dark-teal',light:'--sky',accent:'--red',text:'--charcoal'}, theme=CONFIG.theme||{};
+  Object.keys(css).forEach(k=>{ if(theme[k]) document.documentElement.style.setProperty(css[k],theme[k]); });
   const org=CONFIG.org||{}, a=document.getElementById('nav-logo'), u=httpUrl(org.url||''), logo=imgUrl(org.logo||'');
   if(u) a.href=u;
   a.setAttribute('aria-label',org.name||EVENT_NAME);
   a.innerHTML=logo?`<img src="${esc(logo)}" alt="${esc(org.name||EVENT_NAME)}" style="height:36px;width:auto;display:block">`:esc(org.name||EVENT_NAME);
-  document.title=`${EVENT_NAME} — Sessions & Speakers`;
+  document.title=t('pageTitle',{event:EVENT_NAME});
 }
 function togglePast(){ showPast=!showPast; renderScheduleContent(); }
 // Day names and labels come from the dates in event.config.js.
@@ -715,17 +767,21 @@ const DAY_SHORT=Object.fromEntries(DAY_META.map(d=>[d.day,d.short]));
 function sessionWhen(s){
   const parts=[];
   if(DAY_SHORT[s.day]) parts.push(DAY_SHORT[s.day]);
-  if(s.time) parts.push(`${s.time} ${s.ampm}${s.end?` – ${s.end}`:''}`);
+  if(s.time) parts.push(rangeLabel(s.time,s.ampm,s.end));
   else if(s.timeText) parts.push(s.timeText);
   return parts.join(' · ');
 }
 function parseDay(val){
   const s=String(val==null?'':val).toLowerCase().trim();
-  const hit=DAY_META.find(d=>s.includes(d.ymd)) || DAY_META.find(d=>s.includes(d.name.toLowerCase().slice(0,3)));
+  // A date, a weekday in the event's locale, or a weekday in English (so data
+  // written for an English site keeps working after the locale changes).
+  const wd=(d,loc)=>dayLabels(d.ymd,loc).name.toLocaleLowerCase(loc).normalize('NFD').replace(/[\u0300-\u036f]/g,'').slice(0,3);
+  const plain=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const hit=DAY_META.find(d=>s.includes(d.ymd)) || DAY_META.find(d=>plain.includes(wd(d,LOCALE))) || DAY_META.find(d=>plain.includes(wd(d,'en-US')));
   if(hit) return hit.day;
   const n=parseInt(s); return isNaN(n)?0:n;
 }
-// "09:00 AM - 10:15 AM" → {time:'9:00', ampm:'AM', end:'10:15 AM'}
+// "09:00 AM - 10:15 AM" or "09:00 - 10:15" → {time:'9:00', ampm:'AM', end:'10:15 AM'}
 function parseTimeRange(str){
   const c=String(str==null?'':str).toLowerCase().replace(/\s+/g,' ').trim();
   const m=c.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)/);
@@ -734,6 +790,13 @@ function parseTimeRange(str){
     let eH=parseInt(m[4]), eM=parseInt(m[5]||'0'), eA=m[6];
     if(!sA) sA=(eA==='pm'&&sH>eH&&sH>=10)?'am':eA;
     return { time:`${sH}:${String(sM).padStart(2,'0')}`, ampm:sA.toUpperCase(), end:`${eH}:${String(eM).padStart(2,'0')} ${eA.toUpperCase()}` };
+  }
+  // 24-hour, no AM/PM: "09:00 - 10:15", "14:30–16:00", or a single "13:00".
+  const to12=(h,mm)=>({time:`${((h+11)%12)+1}:${String(mm).padStart(2,'0')}`, ampm:h>=12&&h<24?'PM':'AM'});
+  const h24=c.match(/^(\d{1,2}):(\d{2})(?:\s*[-–—]\s*(\d{1,2}):(\d{2}))?$/);
+  if(h24 && +h24[1]<24 && (!h24[3] || +h24[3]<=24)){
+    const a=to12(+h24[1], +h24[2]), b=h24[3]?to12(+h24[3]%24, +h24[4]):null;
+    return { time:a.time, ampm:a.ampm, end:b?`${b.time} ${b.ampm}`:'' };
   }
   const one=c.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/);   // single time, no range (e.g. "1:00 PM")
   if(one) return { time:`${parseInt(one[1])}:${String(parseInt(one[2]||'0')).padStart(2,'0')}`, ampm:one[3].toUpperCase(), end:'' };
@@ -756,7 +819,7 @@ function endToGCal(end, day){
   return m ? toGCal(day, `${m[1]}:${m[2]}`, m[3].toUpperCase()) : toGCal(day,'12:00','PM');
 }
 const VENUE=VENUE_INFO.address||VENUE_INFO.name||'';   // room numbers don't geocode; use the street address, room goes in the notes
-function roomLabel(r){ r=String(r||'').trim(); return /^\d+$/.test(r) ? `Room ${r}` : r; }   // prefix "Room" only for bare numbers (not named rooms)
+function roomLabel(r){ r=String(r||'').trim(); return /^\d+$/.test(r) ? t('room',{n:r}) : r; }   // prefix "Room" only for bare numbers (not named rooms)
 function calDetails(s){ return (s.room?roomLabel(s.room)+'\n\n':'')+(s.desc||''); }
 function googleCalUrl(s){
   const p=new URLSearchParams({action:'TEMPLATE', text:s.title, dates:`${toGCal(s.day,s.time,s.ampm)}/${endToGCal(s.end,s.day)}`, details:calDetails(s), location:VENUE});
@@ -819,40 +882,40 @@ function renderScheduleView(){
       <nav class="page-nav">
         <button class="nav-pill active" onclick="navigate('schedule')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Sessions
+          ${esc(t('sessions'))}
         </button>
         <button class="nav-pill" onclick="navigate('speakers')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          Speakers
+          ${esc(t('speakers'))}
         </button>
         ${guideLink()}
         <button class="nav-pill ${showSavedOnly?'active':''}" id="np-saved" onclick="toggleSavedView()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
-          My saved
+          ${esc(t('mySaved'))}
         </button>
       </nav>
     </header>
     <div class="controls-bar">
       <div class="day-tabs">
-        <button class="day-tab ${activeDay==='all'?'active':''}" onclick="setDay('all')">All days</button>
+        <button class="day-tab ${activeDay==='all'?'active':''}" onclick="setDay('all')">${esc(t('allDays'))}</button>
         ${DAY_META.map(d=>`<button class="day-tab ${activeDay===String(d.day)?'active':''}" onclick="setDay('${d.day}')">${esc(d.short)}</button>`).join('')}
       </div>
       <div class="search-wrap">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" class="search-input" id="search-input" placeholder="Search sessions, speakers, rooms…" value="${esc(searchQ)}" oninput="setSearch(this.value)">
+        <input type="text" class="search-input" id="search-input" placeholder="${esc(t('search'))}" value="${esc(searchQ)}" oninput="setSearch(this.value)">
       </div>
-      <div class="day-tabs view-tabs" role="group" aria-label="Layout">
-        <button class="day-tab ${viewMode==='list'?'active':''}" onclick="setView('list')" aria-pressed="${viewMode==='list'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>List</button>
-        <button class="day-tab ${viewMode==='grid'?'active':''}" onclick="setView('grid')" aria-pressed="${viewMode==='grid'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Grid</button>
+      <div class="day-tabs view-tabs" role="group" aria-label="${esc(t('layout'))}">
+        <button class="day-tab ${viewMode==='list'?'active':''}" onclick="setView('list')" aria-pressed="${viewMode==='list'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>${esc(t('list'))}</button>
+        <button class="day-tab ${viewMode==='grid'?'active':''}" onclick="setView('grid')" aria-pressed="${viewMode==='grid'}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>${esc(t('grid'))}</button>
       </div>
     </div>
     <div class="filter-row" id="filter-row">
       ${['All',...(CONFIG.filters||[])].map(t=>
-        `<button class="chip${activeType===t?' active':''}" data-type="${esc(t)}" onclick="setType(this.dataset.type)">${esc(t)}</button>`
+        `<button class="chip${activeType===t?' active':''}" data-type="${esc(t)}" onclick="setType(this.dataset.type)">${esc(t==='All'?STRINGS.all:t)}</button>`
       ).join('')}
-      <span class="clear-filter" id="clear-filter" style="display:${activeType!=='All'?'inline':'none'}" onclick="setType('All')">Clear filter</span>
+      <span class="clear-filter" id="clear-filter" style="display:${activeType!=='All'?'inline':'none'}" onclick="setType('All')">${esc(t('clearFilter'))}</span>
     </div>
-    ${S.some(s=>s.rec==='yes')?`<p class="rec-legend">${REC_SVG}denotes sessions that will be recorded</p>`:''}
+    ${S.some(s=>s.rec==='yes')?`<p class="rec-legend">${REC_SVG}${esc(t('recordedLegend'))}</p>`:''}
     <div id="schedule-content"></div>`;
   renderScheduleContent();
 }
@@ -899,7 +962,7 @@ function speakerPill(k){
 // Recording status from the Airtable `Recording` field: 'yes', 'no', or '' (not set yet → show nothing).
 function recState(v){
   const x=(v==null?'':String(v)).trim().toLowerCase();
-  if(['yes','true','recorded','will be recorded'].includes(x)) return 'yes';
+  if(['yes','true','recorded','will be recorded','sí','si'].includes(x)) return 'yes';
   if(['no','false','not recorded'].includes(x)) return 'no';
   return '';
 }
@@ -908,7 +971,7 @@ const REC_SVG='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" strok
 // be noise. The legend above the schedule explains the icon.
 function recLine(s, cls){
   if(s.rec!=='yes') return '';
-  return `<span class="${cls} is-rec">${REC_SVG}This session will be recorded</span>`;
+  return `<span class="${cls} is-rec">${REC_SVG}${esc(t('recorded'))}</span>`;
 }
 function roomLine(room, cls){
   if(!room) return '';
@@ -919,7 +982,7 @@ const CARD_NOTES=Object.fromEntries(Object.entries(CONFIG.cardNotes||{}).map(([k
 function cardNote(s){ return CARD_NOTES[String(s.title||'').trim().toLowerCase()]||''; }
 function cardHTML(s){
   const isSaved=saved.has(s.id);
-  const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>`;
+  const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${esc(isSaved?t('unsave'):t('save'))}">${bookmarkSVG(isSaved)}</button>`;
   // Layout scales with speaker count: <4 → single inline row, 4+ → 2 cols, grouped formats (many) → 3 cols.
   const rowCls = 'speaker-row' + (fmtGroup(s.type)?' cols-3':(s.sp.length<4?' inline':''));
   const spRow = s.sp.length?`<div class="${rowCls}" style="margin-top:.55rem">${s.sp.map(speakerPill).join('')}</div>`:'';
@@ -957,7 +1020,7 @@ function groupCardHTML(items){
         const spHTML=s.sp.map(speakerPill).join('');
         return `<div class="group-item" onclick="navigate('session','${s.id}')">
           <div class="group-item-main"><div class="group-item-title">${esc(s.title)}</div>${recLine(s,'session-rec')}${spHTML?`<div class="speaker-row${s.sp.length<4?' inline':''}" style="margin-top:.45rem">${spHTML}</div>`:''}</div>
-          <button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>
+          <button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${esc(isSaved?t('unsave'):t('save'))}">${bookmarkSVG(isSaved)}</button>
         </div>`;
       }).join('')}
     </div>
@@ -982,7 +1045,7 @@ function groupedFormatCard(items){
 // A `daily` format entry (such as coworking): shown once per day with its full hours as text.
 function dailyCardHTML(s){
   const isSaved=saved.has(s.id);
-  const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${isSaved?'Unsave session':'Save session'}">${bookmarkSVG(isSaved)}</button>`;
+  const saveBtn=`<button class="bookmark-btn${isSaved?' saved':''}" data-save="${s.id}" onclick="toggleSave('${s.id}',event)" aria-label="${esc(isSaved?t('unsave'):t('save'))}">${bookmarkSVG(isSaved)}</button>`;
   const clickable = s.desc || s.sp.length;
   return `<div class="session-card"${clickable?` onclick="navigate('session','${s.id}')"`:''}>
     <div class="card-top"><span class="type-chip ${fmtClass(s.type)}">${esc(s.type)}</span>${saveBtn}</div>
@@ -1033,7 +1096,7 @@ function gridLayout(list){
 }
 function minutesLabel(m){
   const h=Math.floor(m/60)%24, mm=m%60;
-  return `${((h+11)%12)+1}:${String(mm).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+  return clockLabel(`${((h+11)%12)+1}:${String(mm).padStart(2,'0')}`, h<12?'AM':'PM');
 }
 function gridHTML(list, day){
   const L=gridLayout(list); if(!L) return '';
@@ -1057,9 +1120,9 @@ function gridHTML(list, day){
     const pos=`grid-column:${c.col+2};grid-row:${c.rowStart+2} / ${c.rowEnd+2}`;
     const cls=`sgrid-cell ${fmtClass(type)}${live?' is-live':''}`;
     if(c.items.length>1){
-      const label=type||'Sessions';
+      const label=type||t('sessions');
       out+=`<div class="${cls}" style="${pos}" data-type="${esc(type)}" onclick="openGridGroup(this.dataset.type)" title="${esc(label)}">
-        <span class="sgrid-meta">${esc(when)} · ${c.items.length} talks</span><span class="sgrid-title" style="-webkit-line-clamp:${lines}">${esc(label)}</span></div>`;
+        <span class="sgrid-meta">${esc(when)} · ${esc(t('talks',{n:c.items.length}))}</span><span class="sgrid-title" style="-webkit-line-clamp:${lines}">${esc(label)}</span></div>`;
     } else {
       out+=`<div class="${cls}" style="${pos}" onclick="navigate('session','${first.id}')" title="${esc(first.title)}">
         <span class="sgrid-meta">${esc(when)}${type?' · '+esc(type):''}</span><span class="sgrid-title" style="-webkit-line-clamp:${lines}">${esc(first.title)}</span></div>`;
@@ -1071,6 +1134,7 @@ function gridHTML(list, day){
   }
   return out+'</div>';
 }
+function emptyResults(){ return `<div class="empty-state"><h3>${esc(t('noResults'))}</h3><p>${esc(t('noResultsHint'))}</p></div>`; }
 function gridDaysHTML(f){
   let html='';
   DAY_META.forEach(({day,name,date})=>{
@@ -1079,7 +1143,7 @@ function gridDaysHTML(f){
       <div class="day-header"><div><div class="day-title">${esc(name)}</div><div class="day-date">${esc(date)}</div></div></div>
       <div class="grid-scroll">${g}</div></section>`;
   });
-  return html || '<div class="empty-state"><h3>No sessions found</h3><p>Try a different filter or search term.</p></div>';
+  return html || emptyResults();
 }
 
 function renderScheduleContent(){
@@ -1088,20 +1152,20 @@ function renderScheduleContent(){
   const el=document.getElementById('schedule-content'); if(!el) return;
   const savedTimed = showSavedOnly ? S.filter(s=>saved.has(s.id)&&s.time&&s.day).length : 0;
   const savedNote = showSavedOnly
-    ? '<p class="saved-note">Saved sessions are stored on this device only. To see them on another device, save them there too.</p>'
-      + (savedTimed ? `<button class="cal-btn saved-ics" onclick="downloadSavedICS()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Add all ${savedTimed} saved to calendar (.ics)</button>` : '')
+    ? `<p class="saved-note">${esc(t('savedNote'))}</p>`
+      + (savedTimed ? `<button class="cal-btn saved-ics" onclick="downloadSavedICS()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${esc(t('addAllSaved',{n:savedTimed}))}</button>` : '')
     : '';
   if(!f.length){
-    // Empty states: in "My saved" mode show a saved-specific message; otherwise a
+    // Empty states: in saved-only mode show a saved-specific message; otherwise a
     // selected category with no sessions yet reads as "Coming soon", and an empty
     // search reads as "no results".
     let empty;
     if(showSavedOnly){
-      empty = `<div class="empty-state"><h3>No saved sessions${activeType!=='All'?` in ${esc(activeType)}`:''}</h3><p>Tap the bookmark on a session to save it here.</p></div>`;
+      empty = `<div class="empty-state"><h3>${esc(activeType!=='All'?t('noSavedIn',{format:activeType}):t('noSaved'))}</h3><p>${esc(t('noSavedHint'))}</p></div>`;
     } else if(activeType!=='All' && !searchQ){
-      empty = `<div class="empty-state"><h3>Coming soon</h3><p>${esc(activeType)} sessions will be announced soon — check back shortly.</p></div>`;
+      empty = `<div class="empty-state"><h3>${esc(t('comingSoon'))}</h3><p>${esc(t('comingSoonHint',{format:activeType}))}</p></div>`;
     } else {
-      empty = '<div class="empty-state"><h3>No sessions found</h3><p>Try a different filter or search term.</p></div>';
+      empty = emptyResults();
     }
     el.innerHTML = savedNote + empty;
     return;
@@ -1118,8 +1182,8 @@ function renderScheduleContent(){
       if(items.length>1){
         // A room full of one `group` format collapses to one card in the general
         // view; under that format's filter it stays expanded as a list.
-        const t=items[0].type;
-        cards += (fmtGroup(t) && activeType!==t && items.every(s=>s.type===t))
+        const ft=items[0].type;
+        cards += (fmtGroup(ft) && activeType!==ft && items.every(s=>s.type===ft))
           ? groupedFormatCard(items) : groupCardHTML(items);
       } else {
         cards += cardHTML(items[0]);
@@ -1127,10 +1191,10 @@ function renderScheduleContent(){
     });
     blks.forEach(s=>{ cards += blockHTML(s); });
     // Registrations is an open window — show only its start time, no end.
-    const startOnly = grp.length>0 && grp.every(s=>s.block && /registration/i.test(s.title));
+    const startOnly = grp.length>0 && grp.every(s=>s.block && s.title.toLowerCase().includes(t('registration').toLowerCase()));
     const showEnd = end && !startOnly;
     return `<div class="time-block">
-      ${time?`<div class="time-block-header">${esc(time)} ${esc(ampm)}${showEnd?` – ${esc(end)}`:''}${live?'<span class="now-badge">Now</span>':''}</div>`:''}
+      ${time?`<div class="time-block-header">${esc(rangeLabel(time,ampm,showEnd?end:''))}${live?`<span class="now-badge">${esc(t('now'))}</span>`:''}</div>`:''}
       <div class="concurrent-grid">${cards}</div>
     </div>`;
   };
@@ -1149,10 +1213,10 @@ function renderScheduleContent(){
       const entries=ds.filter(s=>s.type===type);
       // A day's entries combine into ONE card: "9:00 AM – 12:00 PM and 1:30 PM – 6:00 PM".
       const ranges=entries.map(s=>{
-        const t=parseTimeRange(s.timeText);
-        return t ? {min:timeToMinutes(t.time,t.ampm), end:t.end?timeToMinutes(...t.end.split(' ')):99999, label:`${t.time} ${t.ampm}${t.end?` – ${t.end}`:''}`} : {min:99999, end:99999, label:s.timeText};
+        const tr=parseTimeRange(s.timeText);
+        return tr ? {min:timeToMinutes(tr.time,tr.ampm), end:tr.end?timeToMinutes(...tr.end.split(' ')):99999, label:rangeLabel(tr.time,tr.ampm,tr.end)} : {min:99999, end:99999, label:s.timeText};
       }).sort((a,b)=>a.min-b.min);
-      const merged={...entries[0], timeText: ranges.map(r=>r.label).join(' and ')};
+      const merged={...entries[0], timeText: listJoin(ranges.map(r=>r.label))};
       return {ranges, html:`<div class="concurrent-grid" style="margin:1.25rem 0">${dailyCardHTML(merged)}</div>`};
     });
     let groups=[...groupTime(rest)];
@@ -1162,7 +1226,7 @@ function renderScheduleContent(){
     const past = isToday && activeDay!=='all' && !searchQ ? groups.filter(([k])=>slotEnded(k,clock.min)) : [];
     let pastHTML='';
     if(past.length && past.length<groups.length){
-      pastHTML=`<button class="past-toggle" onclick="togglePast()">${showPast?'Hide':'Show'} ${past.length} earlier time slot${past.length>1?'s':''}</button>`;
+      pastHTML=`<button class="past-toggle" onclick="togglePast()">${esc(t(showPast?'hideEarlier':'showEarlier',{n:past.length}))}</button>`;
       if(!showPast) groups=groups.filter(([k])=>!slotEnded(k,clock.min));
     }
     const blocks=groups.map(([k,g])=>buildBlock(k,g,isToday&&slotLive(k,clock.min)));
@@ -1179,9 +1243,9 @@ function renderScheduleContent(){
   });
   const noDay=f.filter(s=>!DAY_META.some(d=>d.day===s.day));   // defensive: sessions with an unset Day
   if(noDay.length){
-    html+=`<section class="day-section"><div class="day-header"><div class="day-title">Day TBD</div></div>${timeBlocks(noDay)}</section>`;
+    html+=`<section class="day-section"><div class="day-header"><div class="day-title">${esc(t('dayTBD'))}</div></div>${timeBlocks(noDay)}</section>`;
   }
-  el.innerHTML=savedNote + (html || '<div class="empty-state"><h3>No sessions found</h3><p>Try a different filter or search term.</p></div>');
+  el.innerHTML=savedNote + (html || emptyResults());
 }
 
 /* ─── SESSION DETAIL VIEW ─── */
@@ -1193,13 +1257,13 @@ function renderDetailView(id){
   const dm=DAY_META.find(d=>d.day===s.day);
   const dayLabel=dm?`${dm.name}, ${dm.date}`:'';
   // A daily format can span two ranges — show its full hours string, not just the parsed first range.
-  const timeDisplay = (fmtDaily(s.type) && s.timeText) ? s.timeText : (s.time?`${s.time} ${s.ampm}${s.end?` – ${s.end}`:''}`:'');
+  const timeDisplay = (fmtDaily(s.type) && s.timeText) ? s.timeText : rangeLabel(s.time,s.ampm,s.end);
 
   document.getElementById('main-view').innerHTML=`
     <div class="detail-view">
       <button class="detail-back" onclick="navigate('schedule')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        Back to sessions
+        ${esc(t('backToSessions'))}
       </button>
 
       <div class="detail-header">
@@ -1209,12 +1273,12 @@ function renderDetailView(id){
           ${timeDisplay?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${esc(timeDisplay)}</span>`:''}
           ${dayLabel?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${esc(dayLabel)}</span>`:''}
           ${s.room?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(roomLabel(s.room))}</span>`:''}
-          ${s.cap?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Capacity: ${esc(s.cap)}</span>`:''}
+          ${s.cap?`<span class="detail-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>${esc(t('capacity',{n:s.cap}))}</span>`:''}
           ${recLine(s,'detail-meta-item')}
         </div>`:''}
         <div class="detail-save-row">
           <button class="btn-save${isSaved?' saved':''}" data-save="${id}" onclick="toggleSave('${id}',event)">
-            ${bookmarkSVG(isSaved)} ${isSaved?'Session saved':'Save session'}
+            ${bookmarkSVG(isSaved)} ${esc(isSaved?t('saved'):t('save'))}
           </button>
         </div>
       </div>
@@ -1224,7 +1288,7 @@ function renderDetailView(id){
 
           ${speakerEntries.length?`
           <div class="detail-section">
-            <div class="detail-section-label">Speakers</div>
+            <div class="detail-section-label">${esc(t('speakers'))}</div>
             <div class="speakers-grid">
               ${speakerEntries.map(({slug,p})=>`
                 <div class="speaker-card" onclick="navigate('speaker','${slug}')">
@@ -1239,7 +1303,7 @@ function renderDetailView(id){
 
           ${s.desc?`
           <div class="detail-section">
-            <div class="detail-section-label">About this session</div>
+            <div class="detail-section-label">${esc(t('aboutSession'))}</div>
             <div class="detail-full-desc">${descHTML(s.desc)}</div>
           </div>`:''}
 
@@ -1247,25 +1311,25 @@ function renderDetailView(id){
 
         <div class="detail-right">
           ${(s.time&&s.day)?`<div class="detail-sidebar-card">
-            <div class="sidebar-card-label">Add to calendar</div>
+            <div class="sidebar-card-label">${esc(t('addToCalendar'))}</div>
             <a class="cal-btn" href="${esc(googleCalUrl(s))}" target="_blank" rel="noopener noreferrer" onclick="trackCal('${id}','google')">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              Google Calendar
+              ${esc(t('googleCalendar'))}
             </a>
             <button class="cal-btn" onclick="downloadICS('${id}')">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download .ics
+              ${esc(t('downloadIcs'))}
             </button>
           </div>`:''}
           <div class="detail-sidebar-card">
-            <div class="sidebar-card-label">Quick links</div>
+            <div class="sidebar-card-label">${esc(t('quickLinks'))}</div>
             <a class="quick-link" onclick="navigate('schedule')">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              All sessions
+              ${esc(t('allSessions'))}
             </a>
             <a class="quick-link" onclick="navigate('speakers')">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-              All speakers
+              ${esc(t('allSpeakers'))}
             </a>
           </div>
         </div>
@@ -1303,16 +1367,16 @@ function renderSpeakersView(){
   let html=`
     <div class="speakers-header">
       <div class="header-eyebrow"><div class="eyebrow-dot"></div>${esc(EVENT_NAME)}</div>
-      <h1>Speakers</h1>
-      <p>${slugs.length} speakers presenting at ${esc(EVENT_NAME)}.</p>
+      <h1>${esc(t('speakers'))}</h1>
+      <p>${esc(t('speakerCount',{n:slugs.length,event:EVENT_NAME}))}</p>
       <nav class="page-nav">
         <button class="nav-pill" onclick="navigate('schedule')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Sessions
+          ${esc(t('sessions'))}
         </button>
         <button class="nav-pill active" onclick="navigate('speakers')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          Speakers
+          ${esc(t('speakers'))}
         </button>
         ${guideLink()}
       </nav>
@@ -1332,7 +1396,7 @@ function renderSpeakersView(){
             ${avatarHTML(p,'lg')}
             <div class="speaker-card-info">
               <div class="name">${esc(p.n)}</div>
-              <div class="title">${esc(p.t||'Speaker')}</div>
+              <div class="title">${esc(p.t||t('speaker'))}</div>
               ${p.o?`<div class="org">${esc(p.o)}</div>`:''}
             </div>
           </div>`;
@@ -1352,13 +1416,13 @@ function renderSpeakerView(slug){
   // Find sessions
   const sessions=S.filter(s=>!s.block&&s.sp.some(k=>spSlug(k)===slug));
   // Format bio: split paragraphs by newlines
-  const bioHtml = descHTML(p.b) || '<p class="no-sessions">No bio available yet.</p>';
+  const bioHtml = descHTML(p.b) || `<p class="no-sessions">${esc(t('noBio'))}</p>`;
 
   document.getElementById('main-view').innerHTML=`
     <div class="detail-view">
       <button class="detail-back" onclick="navigate('speakers')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        Back to all speakers
+        ${esc(t('backToSpeakers'))}
       </button>
 
       <div class="profile-header">
@@ -1377,12 +1441,12 @@ function renderSpeakerView(slug){
       <div class="detail-body">
         <div class="detail-left">
           <div class="detail-section">
-            <div class="detail-section-label">About</div>
+            <div class="detail-section-label">${esc(t('about'))}</div>
             <div class="profile-bio">${bioHtml}</div>
           </div>
 
           <div class="detail-section">
-            <div class="detail-section-label">Sessions</div>
+            <div class="detail-section-label">${esc(t('sessions'))}</div>
             ${sessions.length
               ? sessions.map(s=>{
                   const when=sessionWhen(s);
@@ -1395,20 +1459,20 @@ function renderSpeakerView(slug){
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="flex-shrink:0"><polyline points="9 18 15 12 9 6"/></svg>
                   </div>`;
                 }).join('')
-              : '<p class="no-sessions">No sessions listed yet.</p>'}
+              : `<p class="no-sessions">${esc(t('noSessions'))}</p>`}
           </div>
         </div>
 
         <div class="detail-right">
           <div class="detail-sidebar-card">
-            <div class="sidebar-card-label">Quick links</div>
+            <div class="sidebar-card-label">${esc(t('quickLinks'))}</div>
             <a class="quick-link" onclick="navigate('speakers')">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-              All speakers
+              ${esc(t('allSpeakers'))}
             </a>
             <a class="quick-link" onclick="navigate('schedule')">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              All sessions
+              ${esc(t('allSessions'))}
             </a>
           </div>
         </div>
@@ -1475,7 +1539,7 @@ function showLoading() {
   document.getElementById('main-view').innerHTML = `
     <div style="text-align:center;padding:5rem 2rem">
       <div style="display:inline-block;width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--blue-teal);border-radius:50%;animation:spin 1s linear infinite"></div>
-      <p style="margin-top:1.5rem;color:var(--muted);font-size:.95rem">Loading the latest schedule…</p>
+      <p style="margin-top:1.5rem;color:var(--muted);font-size:.95rem">${esc(t('loading'))}</p>
       <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
     </div>`;
 }
@@ -1484,13 +1548,13 @@ function showError(err) {
   const msg = (err && err.message) ? err.message : String(err);
   document.getElementById('main-view').innerHTML = `
     <div style="text-align:center;padding:3rem 2rem;color:var(--muted)">
-      <h2 style="font-family:'Playfair Display',serif;color:var(--charcoal);font-size:1.6rem;margin-bottom:1rem">Couldn't load schedule</h2>
-      <p style="max-width:520px;margin:0 auto 1.5rem">There was a problem loading data.json. Check that the file exists and is valid JSON, then try again.</p>
+      <h2 style="font-family:'Playfair Display',serif;color:var(--charcoal);font-size:1.6rem;margin-bottom:1rem">${esc(t('loadError'))}</h2>
+      <p style="max-width:520px;margin:0 auto 1.5rem">${esc(t('loadErrorHint'))}</p>
       <details style="text-align:left;max-width:520px;margin:0 auto;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1rem">
-        <summary style="cursor:pointer;font-weight:600;color:var(--charcoal);font-size:.88rem">Technical details</summary>
+        <summary style="cursor:pointer;font-weight:600;color:var(--charcoal);font-size:.88rem">${esc(t('technicalDetails'))}</summary>
         <pre style="margin-top:.75rem;font-size:.75rem;color:var(--charcoal);white-space:pre-wrap;font-family:monospace;line-height:1.5">${esc(msg)}</pre>
       </details>
-      <button onclick="loadData()" style="margin-top:1.5rem;background:var(--blue-teal);color:white;border:none;padding:.6rem 1.4rem;border-radius:999px;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer">Try again</button>
+      <button onclick="loadData()" style="margin-top:1.5rem;background:var(--blue-teal);color:white;border:none;padding:.6rem 1.4rem;border-radius:999px;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer">${esc(t('tryAgain'))}</button>
     </div>`;
 }
 

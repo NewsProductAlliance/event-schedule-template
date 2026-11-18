@@ -17,8 +17,19 @@ window.EVENT_CONFIG = {
   // "Happening now" and calendar exports use it.
   timeZone: 'America/New_York',
 
-  // Language used for day and date labels.
+  // Language and region for day names, dates, and plural rules, such as 'es-CO' or 'pt-BR'.
   locale: 'en-US',
+
+  // '12h' (9:00 AM) or '24h' (09:00). Leave empty to follow `locale`.
+  timeFormat: '',
+
+  // Optional. Translate or reword any interface text. Anything not listed stays in
+  // English. "{n}", "{event}" and "{format}" are filled in; a two-item list is
+  // [singular, plural]. The full list of keys is STRINGS_DEFAULT in index.html.
+  // Example:
+  //   strings: { sessions: 'Sesiones', speakers: 'Ponentes', now: 'Ahora',
+  //              talks: ['{n} charla', '{n} charlas'] },
+  strings: {},
 
   // `address` is used for the map link and calendar invites.
   venue: {

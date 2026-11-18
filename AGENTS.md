@@ -74,6 +74,9 @@ These are enforced by the tests where they can be. Do not weaken them.
 
 - **No dependencies.** No npm packages, frameworks, bundlers, or test libraries.
   Node's built-in runner only. Ask before adding anything.
+- **Interface text goes through `t()`.** Add new text to `STRINGS_DEFAULT` in
+  English and render it with `t('key')`, so events can translate it under
+  `strings`. Show times with `clockLabel()`/`rangeLabel()`, never `${time} ${ampm}`.
 - **Event values go in `event.config.js`.** If you find a literal event name,
   date, room, color, or URL in `index.html`, move it to the config. The
   exception is the link preview tags in `<head>`.
