@@ -44,7 +44,7 @@ body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--char
 
 /* NAV */
 nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;height:64px;gap:2rem}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;cursor:pointer}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;cursor:pointer;color:var(--charcoal);font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem}
 .logo-text{display:flex;flex-direction:column;line-height:1.1}
 .lt-news,.lt-alliance{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--charcoal)}
 .lt-product{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--sky)}
@@ -810,10 +810,18 @@ function timeToMinutes(time, ampm){
   if(ampm==='AM'&&H===12) H=0;
   return H*60+(m||0);
 }
+// A venue-local day and time as a UTC calendar stamp ("20300514T130000Z"), so
+// Google Calendar and .ics files show the right hour on any device, whatever
+// its time zone. Two passes settle daylight-saving edges.
+function venueToUtc(ymd, mins){
+  const [y,m,d]=String(ymd).split('-').map(Number);
+  const wall=Date.UTC(y,m-1,d,Math.floor(mins/60),mins%60);
+  const offset=t=>{ const c=venueClock(new Date(t)); if(!c) return 0; const [cy,cm,cd]=c.ymd.split('-').map(Number); return Date.UTC(cy,cm-1,cd,Math.floor(c.min/60),c.min%60)-Math.floor(t/60000)*60000; };
+  let t=wall-offset(wall); t=wall-offset(t);
+  return new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+}
 function toGCal(day, time, ampm){
-  const date=(DATES[day]||DATES[1]).replace(/-/g,'');
-  const mins=timeToMinutes(time, ampm);
-  return `${date}T${String(Math.floor(mins/60)).padStart(2,'0')}${String(mins%60).padStart(2,'0')}00`;
+  return venueToUtc(DATES[day]||DATES[1], timeToMinutes(time, ampm));
 }
 function endToGCal(end, day){
   const m=String(end==null?'':end).trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
