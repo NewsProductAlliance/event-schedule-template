@@ -1,0 +1,44 @@
+name: Link previews
+
+# Link previews (Slack, WhatsApp, LinkedIn, X…) read the raw HTML and don't run
+# JavaScript, so the page title and preview tags in index.html can't read
+# event.config.js in the browser. Whenever the config changes on main, this
+# writes them into index.html and commits the result. Your host then redeploys.
+#
+# Nothing to set up. Run it by hand from the Actions tab if you ever need to.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - event.config.js
+      - scripts/write-meta.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: link-preview
+
+jobs:
+  write-meta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Write the preview tags from event.config.js
+        run: node scripts/write-meta.mjs
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Link preview tags already match event.config.js."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Update link preview tags from event.config.js"
+          git push origin HEAD:main

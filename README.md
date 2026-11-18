@@ -27,11 +27,10 @@ It's a static site with no framework, no build step, and no backend, so it can r
 
 ## Make it yours
 
-1. **Edit `event.config.js`.** Set your event name, dates, time zone, venue, session formats, rooms, colors, and sponsors. Each setting is explained in the file.
+1. **Edit `event.config.js`.** Set your event name, dates, time zone, venue, session formats, rooms, colors, sponsors, and how the link looks when shared (`share`). Each setting is explained in the file.
 2. **Replace `assets/logo.svg`** and the example logos in `assets/sponsors/`.
 3. **Add your program to `data.json`**, by hand or from Airtable. See [Adding your program](#adding-your-program).
-4. **Update the link preview tags** near the top of `index.html`. Link previews don't run JavaScript, so these can't come from the config file.
-5. **Publish it.** See [Deploying](#deploying).
+4. **Publish it.** See [Deploying](#deploying).
 
 ## Adding your program
 
@@ -117,6 +116,7 @@ node --test
 
 ## Good to know
 
+- **Link previews:** the card people see when they share your link comes from `share` in `event.config.js` and your page title. Previews can't run JavaScript, so the **Link previews** workflow copies those values into the top of `index.html` whenever the config changes on `main`. If you don't use GitHub Actions, run `node scripts/write-meta.mjs` after editing the config. Set `share.url` to your site's address so previews can load `share.image`.
 - **Language:** day names and dates follow `locale` in `event.config.js`, and times follow `timeFormat` (or the locale). Interface text is English by default; translate any of it under `strings` in `event.config.js`. A complete Spanish set is below. Session content comes from your data, in whatever language you write it.
 
 <details>
