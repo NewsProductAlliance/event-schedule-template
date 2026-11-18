@@ -7,6 +7,18 @@ window.EVENT_CONFIG = {
   tagline: "Explore this year's full schedule!",
   dateLabel: '14–16 May',
 
+  // Link previews, the card shown when someone shares the site in Slack, WhatsApp,
+  // LinkedIn or X. Previews can't run JavaScript, so scripts/write-meta.mjs copies
+  // these into index.html. The "Link previews" workflow does that for you whenever
+  // this file changes on main. The preview title is the page title (`pageTitle`).
+  share: {
+    description: 'Explore the program for Example Conference 2030.',
+    // The site's public address, such as https://schedule.example.org.
+    url: '',
+    // Optional image, ideally 1200×630. A path like 'assets/share.png' needs `url`.
+    image: '',
+  },
+
   // Your organization. The logo links to `url`. Leave `logo` empty to show the name as text.
   org: { name: 'Example Organization', url: 'https://example.org', logo: 'assets/logo.svg' },
 
