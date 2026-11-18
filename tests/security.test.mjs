@@ -238,7 +238,7 @@ test('prose links (descriptions/bios) use the brand color, not default link blue
 // ── My-saved per-device help note ────────────────────────────────────────────
 test('My-saved view shows a per-device help note gated on showSavedOnly', () => {
   assert.ok(html.includes('Saved sessions are stored on this device only'), 'expected the saved help note');
-  const i = html.indexOf('savedNote');
+  const i = html.indexOf('const savedNote');
   assert.notEqual(i, -1, 'expected a savedNote variable');
   assert.ok(html.slice(i, i + 60).includes('showSavedOnly'), 'note should be gated on showSavedOnly');
 });
@@ -251,7 +251,7 @@ test('empty "My saved" view shows a saved message, not "Coming soon"', () => {
   const seg = html.slice(i, i + 900);
   assert.ok(seg.includes('if(showSavedOnly)'), 'empty state should branch on showSavedOnly');
   assert.ok(
-    seg.indexOf('if(showSavedOnly)') < seg.indexOf('<h3>Coming soon</h3>'),
+    seg.indexOf('if(showSavedOnly)') < seg.indexOf("t('comingSoon')"),
     'showSavedOnly must be handled before the "Coming soon" branch',
   );
 });
@@ -392,8 +392,8 @@ test('the inline application script compiles', () => {
 // buildICS: one calendar with a VEVENT per timed session (the "My saved" export).
 test('buildICS bundles every timed session into one calendar', () => {
   const buildICS = new Function(
-    `const DATES={1:'2030-05-14',2:'2030-05-15',3:'2030-05-16'};const VENUE='V';const EVENT_NAME='Demo';const EVENT_SLUG='demo';\n` +
-    ['timeToMinutes', 'toGCal', 'endToGCal', 'roomLabel', 'calDetails', 'buildICS'].map(extractFn).join('\n') +
+    `${i18nSrc()}const DATES={1:'2030-05-14',2:'2030-05-15',3:'2030-05-16'};const VENUE='V';const EVENT_NAME='Demo';const EVENT_SLUG='demo';\n` +
+    ['toGCal', 'endToGCal', 'roomLabel', 'calDetails', 'buildICS'].map(extractFn).join('\n') +
     '\nreturn buildICS;'
   )();
   const ics = buildICS([
