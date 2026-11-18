@@ -459,7 +459,7 @@ test('roomLine() shows the escaped room on schedule cards and is empty without o
   assert.equal(roomLine('313'), '<span class="session-room"><svg/>Room 313</span>');
   assert.equal(roomLine('Lobby', 'block-room'), '<span class="block-room"><svg/>Lobby</span>');
   assert.ok(!roomLine('<img src=x onerror=1>').includes('<img'));
-  for (const fn of ['cardHTML', 'groupCardHTML', 'showTellCard', 'blockHTML']) {
+  for (const fn of ['cardHTML', 'groupCardHTML', 'groupedFormatCard', 'blockHTML']) {
     assert.match(extractFn(fn), /roomLine\(/, `${fn} should render the room`);
   }
 });

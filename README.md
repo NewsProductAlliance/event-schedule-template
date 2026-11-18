@@ -65,7 +65,7 @@ The `id` must be unique and stay the same, because saved sessions and shared lin
 | `Capacity` | No | |
 | `Recording` | No | `yes` or `No`. Leave it empty to show nothing |
 
-A `Format` of `Coworking` is treated specially: all of a day's coworking entries combine into one card that shows their full hours.
+Each `Format` can have a color and a behavior under `formats` in `event.config.js`. Mark a format `daily: true` (the sample uses it for `Coworking`) and all of a day's entries combine into one card that shows their full hours. Mark it `group: true` (the sample uses it for `Show & Tell`) and concurrent talks in the same room collapse into one card.
 
 ### Using Airtable
 

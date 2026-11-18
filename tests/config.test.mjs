@@ -68,3 +68,44 @@ test('the event slug keeps accented letters as plain ASCII', () => {
   assert.equal(slug("Foro de Medios d'Aquí"), 'foro-de-medios-d-aqui');
   assert.equal(slug('会議'), 'event');
 });
+
+test('formats in the config drive chip colors and card behavior', () => {
+  const fmt = new Function('CONFIG', `${html.match(/const FMT_STYLES=[^\n]*\n/)[0]}
+${html.match(/const FORMATS=[^\n]*\n/)[0]}
+${extractFn('fmtOpt')}
+${extractFn('fmtClass')}
+${extractFn('fmtGroup')}
+${extractFn('fmtDaily')}
+return { fmtClass, fmtGroup, fmtDaily };`);
+  const { fmtClass, fmtGroup, fmtDaily } = fmt({ formats: {
+    'Charla relámpago': { style: 'accent', group: true },
+    ' Cowork ': { style: 'muted', daily: true },
+    'Odd': { style: 'not-a-style' },
+  } });
+  assert.equal(fmtClass('Charla relámpago'), 'fmt-accent');
+  assert.equal(fmtClass('cowork'), 'fmt-muted');           // trimmed, case-insensitive
+  assert.equal(fmtClass('Odd'), '');                       // unknown style: plain chip
+  assert.equal(fmtClass('Unlisted'), '');
+  assert.equal(fmtClass(''), '');
+  assert.equal(fmtGroup('Charla relámpago'), true);
+  assert.equal(fmtGroup('Cowork'), false);
+  assert.equal(fmtDaily('Cowork'), true);
+  assert.equal(fmtDaily(''), false);
+  assert.deepEqual(fmt({}).fmtClass('Keynote'), '');       // no formats configured
+});
+
+test('every style used in event.config.js formats exists', () => {
+  const styles = html.match(/const FMT_STYLES=(\[[^\]]*\])/)[1];
+  const known = JSON.parse(styles.replace(/'/g, '"'));
+  for (const [name, opt] of Object.entries(config.formats || {})) {
+    if (opt.style) assert.ok(known.includes(opt.style), `${name}: unknown style ${opt.style}`);
+    assert.ok(html.includes(`.fmt-${opt.style}{`) || !opt.style, `no CSS for fmt-${opt.style}`);
+  }
+});
+
+test('no format name is hardcoded in index.html logic', () => {
+  for (const name of ['Show & Tell', 'Coworking', 'Keynote']) {
+    const code = html.split('\n').filter(l => !/^\s*(\/\/|\/\*)/.test(l)).join('\n');
+    assert.ok(!code.includes(`'${name}'`) && !code.includes(`"${name}"`), `${name} is hardcoded`);
+  }
+});
