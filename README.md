@@ -8,11 +8,14 @@ It's a static site with no framework, no build step, and no backend, so it can r
 
 - List and Grid views of the program, by day and room
 - Speaker directory and profile pages
-- Search and filters by session format
+- Search and filters by session format, with colors and behaviors you set per format
 - Saved sessions, stored in each visitor's browser
 - Google Calendar links and `.ics` downloads
 - "Happening now" behavior based on the venue's time zone, not the visitor's
+- Any language: translate the interface text, with dates and 12- or 24-hour times that follow your locale
+- Link previews (title, description, image) generated from your config
 - Optional sponsors footer, ticket button, and Google Analytics
+- Optional Airtable workflow with a review step before content goes live
 
 ## Quick start
 
@@ -55,14 +58,14 @@ The `id` must be unique and stay the same, because saved sessions and shared lin
 | Field | Required | Notes |
 |---|---|---|
 | `Title` | Yes | |
-| `Day` | Yes | A date (`2030-05-14`), day number (`1`), or weekday in your `locale` (`Tuesday`) |
+| `Day` | Yes | A date (`2030-05-14`), day number (`1`), or weekday name, in English or in your `locale` (`Tuesday`, `martes`) |
 | `Time` | Yes | 12-hour (`09:00 AM - 10:15 AM`) or 24-hour (`09:00 - 10:15`). How it's shown follows `timeFormat` |
 | `Format` | No | Match a value from `filters` in `event.config.js`. Leave it empty, with no description or speakers, for a slim row such as a break |
 | `Room` | No | |
 | `Speaker Form` | No | Speaker names, separated by commas |
 | `Description` | No | Supports links, written as `[text](https://example.org)` |
 | `Capacity` | No | |
-| `Recording` | No | `yes` or `No`. Leave it empty to show nothing |
+| `Recording` | No | `yes` or `no`. Leave it empty to show nothing |
 
 Each `Format` can have a color and a behavior under `formats` in `event.config.js`. Mark a format `daily: true` (the sample uses it for `Coworking`) and all of a day's entries combine into one card that shows their full hours. Mark it `group: true` (the sample uses it for `Show & Tell`) and concurrent talks in the same room collapse into one card.
 
@@ -70,7 +73,7 @@ Each `Format` can have a color and a behavior under `formats` in `event.config.j
 
 If your team prefers to edit in Airtable, the included script can generate `data.json` and download the headshots:
 
-1. Create a base with two tables named `Speakers` and `Schedule`, using the fields above.
+1. Create a base with two tables named `Speakers` and `Schedule`, using the fields above. Keep each table's default view named `Grid view`: the script reads that view, so its filters decide what gets published. `Headshot` is an attachment field, and `Speaker Form` can be text or a link to `Speakers`.
 2. Create a read-only [personal access token](https://airtable.com/create/tokens) limited to that base.
 3. Run the script:
 
@@ -114,10 +117,9 @@ The tests use Node's built-in runner, so there's nothing to install:
 node --test
 ```
 
-## Good to know
+## Language
 
-- **Link previews:** the card people see when they share your link comes from `share` in `event.config.js` and your page title. Previews can't run JavaScript, so the **Link previews** workflow copies those values into the top of `index.html` whenever the config changes on `main`. If you don't use GitHub Actions, run `node scripts/write-meta.mjs` after editing the config. Set `share.url` to your site's address so previews can load `share.image`.
-- **Language:** day names and dates follow `locale` in `event.config.js`, and times follow `timeFormat` (or the locale). Interface text is English by default; translate any of it under `strings` in `event.config.js`. A complete Spanish set is below. Session content comes from your data, in whatever language you write it.
+Day names and dates follow `locale` in `event.config.js`, and times follow `timeFormat` (or the locale). Interface text is English by default; translate any of it under `strings` in `event.config.js`. Session content comes from your data, in whatever language you write it.
 
 <details>
 <summary>Spanish <code>strings</code>, ready to paste into <code>event.config.js</code></summary>
@@ -156,6 +158,10 @@ node --test
 
 Also set `locale: 'es-CO'` (or your country) and, if you like, `timeFormat: '24h'`.
 </details>
+
+## Good to know
+
+- **Link previews:** the card people see when they share your link comes from `share` in `event.config.js` and your page title. Previews can't run JavaScript, so the **Link previews** workflow copies those values into the top of `index.html` whenever the config changes on `main`. If you don't use GitHub Actions, run `node scripts/write-meta.mjs` after editing the config. Set `share.url` to your site's address so previews can load `share.image`.
 - **Privacy:** Google Analytics and the cookie notice stay off until you add a measurement ID. The page loads fonts from Google Fonts. If your event needs a stricter privacy policy, host the fonts yourself.
 - **External resources:** if you add a new script, font, or API, update the `Content-Security-Policy` tag in `index.html`, or the browser will block it.
 - **Your content:** the license covers this code. You're responsible for having the rights to any photos, logos, and text you add.

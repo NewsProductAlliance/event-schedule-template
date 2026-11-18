@@ -49,8 +49,8 @@ export function toRecordShape(records, allow) {
 }
 
 // The Airtable view each table is read from. Without this Airtable picks a view
-// itself, and that one has a different filter than the one the team maintains —
-// it published a speaker who had been removed while dropping two who hadn't.
+// itself, and that view may filter records differently from the one you keep
+// up to date, publishing rows you removed or dropping rows you added.
 export const VIEW = 'Grid view';
 
 // Fetch every page of a table (Airtable paginates at 100/req via `offset`).

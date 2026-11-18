@@ -120,16 +120,16 @@ test('httpUrl(u, true) still rejects a javascript: payload', () => {
 
 // ── descHTML() (session description links) ───────────────────────────────────
 test('descHTML() turns a bare http(s) URL into a safe link (scheme hidden in the text)', () => {
-  const out = descHTML('More info: https://perspectives.info/');
+  const out = descHTML('More info: https://example.org/');
   // href keeps the full URL; the visible text drops the scheme + trailing slash.
-  assert.ok(out.includes('<a href="https://perspectives.info/" target="_blank" rel="noopener noreferrer">perspectives.info</a>'), out);
+  assert.ok(out.includes('<a href="https://example.org/" target="_blank" rel="noopener noreferrer">example.org</a>'), out);
 });
 
 test('prettyUrl() strips the scheme and trailing slash but keeps the path/query', () => {
   assert.equal(prettyUrl('https://example.com'), 'example.com');
   assert.equal(prettyUrl('https://example.com/'), 'example.com');
   assert.equal(prettyUrl('http://example.com/path/'), 'example.com/path');
-  assert.equal(prettyUrl('https://a.com/b?x=1'), 'a.com/b?x=1');
+  assert.equal(prettyUrl('https://example.com/b?x=1'), 'example.com/b?x=1');
 });
 
 test('parseDay() resolves weekday names, dates, and day numbers from the configured days', () => {
