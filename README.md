@@ -162,6 +162,7 @@ Also set `locale: 'es-CO'` (or your country) and, if you like, `timeFormat: '24h
 ## Good to know
 
 - **Link previews:** the card people see when they share your link comes from `share` in `event.config.js` and your page title. Previews can't run JavaScript, so the **Link previews** workflow copies those values into the top of `index.html` whenever the config changes on `main`. If you don't use GitHub Actions, run `node scripts/write-meta.mjs` after editing the config. Set `share.url` to your site's address so previews can load `share.image`.
+- **Browsers:** colors are derived from your `theme` with CSS `color-mix()`, which needs Safari 16.2, Chrome 111, Firefox 113 or newer (all from early 2023). Older browsers still show the site, with plain format chips and default borders.
 - **Privacy:** Google Analytics and the cookie notice stay off until you add a measurement ID. The page loads fonts from Google Fonts. If your event needs a stricter privacy policy, host the fonts yourself.
 - **External resources:** if you add a new script, font, or API, update the `Content-Security-Policy` tag in `index.html`, or the browser will block it.
 - **Your content:** the license covers this code. You're responsible for having the rights to any photos, logos, and text you add.

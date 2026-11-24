@@ -2,7 +2,9 @@
 // from event.config.js into index.html.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadConfig, metaBlock, writeMeta, pageTitle, absoluteUrl, START, END } from '../scripts/write-meta.mjs';
@@ -57,4 +59,20 @@ test('writeMeta() only touches the marked block and is stable', () => {
   assert.equal(changed.slice(0, changed.indexOf(START)), html.slice(0, html.indexOf(START)));
   assert.equal(writeMeta(changed, { ...sample, name: 'Other Event' }), changed);
   assert.throws(() => writeMeta('<html></html>', sample), /markers/);
+});
+
+test('the script runs from a project folder with a space in its name', () => {
+  // The direct-run check compares file URLs. A raw-path comparison silently did
+  // nothing when the path had a space or a Windows drive letter.
+  const base = mkdtempSync(join(tmpdir(), 'meta-'));
+  const dir = join(base, 'with space');
+  mkdirSync(join(dir, 'scripts'), { recursive: true });
+  for (const f of ['index.html', 'event.config.js']) cpSync(join(ROOT, f), join(dir, f));
+  cpSync(join(ROOT, 'scripts', 'write-meta.mjs'), join(dir, 'scripts', 'write-meta.mjs'));
+  try {
+    const out = execFileSync(process.execPath, ['scripts/write-meta.mjs', '--check'], { cwd: dir, encoding: 'utf8' });
+    assert.match(out, /up to date/);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
 });
