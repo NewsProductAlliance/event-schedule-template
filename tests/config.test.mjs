@@ -164,3 +164,18 @@ test('interface text is not hardcoded outside STRINGS_DEFAULT', () => {
     assert.ok(!rest.includes(text), `"${text}" is hardcoded; use t()`);
   }
 });
+
+test('an invalid timeZone in the config logs a warning instead of failing silently', () => {
+  const src = html.slice(html.indexOf('const TIME_ZONE ='), html.indexOf('\n', html.indexOf('catch(e){ console.warn(`event.config.js: timeZone')) + 1);
+  const run = (tz) => {
+    const warnings = [];
+    new Function('CONFIG', 'console', src)({ timeZone: tz }, { warn: (m) => warnings.push(m) });
+    return warnings;
+  };
+  assert.equal(run('America/New_York').length, 0);
+  assert.equal(run('Europe/Madrid').length, 0);
+  const bad = run('Not/AZone');
+  assert.equal(bad.length, 1);
+  assert.match(bad[0], /Not\/AZone/);
+  assert.match(bad[0], /UTC/);
+});

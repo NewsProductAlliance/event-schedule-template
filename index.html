@@ -381,6 +381,10 @@ const EVENT_NAME = CONFIG.name || 'Event';
 const EVENT_SLUG = EVENT_NAME.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'event';
 const LOCALE = CONFIG.locale || 'en-US';
 const TIME_ZONE = CONFIG.timeZone || 'UTC';
+// An invalid zone would make "happening now" and calendar exports fall back to UTC
+// without any sign of it, so say so once where the event's developer will see it.
+try{ new Intl.DateTimeFormat('en-US',{timeZone:TIME_ZONE}); }
+catch(e){ console.warn(`event.config.js: timeZone "${TIME_ZONE}" is not a valid IANA time zone (such as America/New_York). "Happening now" and calendar exports will use UTC until it is fixed.`); }
 const VENUE_INFO = CONFIG.venue || {};
 
 /* ─── DATA ─── */

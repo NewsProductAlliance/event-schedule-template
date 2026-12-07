@@ -10,7 +10,7 @@
 //   node scripts/write-meta.mjs --check  # exit 1 if index.html is out of date
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
@@ -79,7 +79,10 @@ export function writeMeta(html, config) {
   return html.slice(0, a) + metaBlock(config, html) + html.slice(b + END.length);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Run the command-line part only when this file is the script being executed,
+// not when a test imports it. Compare file URLs: a raw path differs from the URL
+// when the folder has a space in its name or on Windows.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const htmlPath = join(ROOT, 'index.html');
   const html = readFileSync(htmlPath, 'utf8');
   const config = loadConfig(readFileSync(join(ROOT, 'event.config.js'), 'utf8'));
