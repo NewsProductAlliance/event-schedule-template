@@ -18,6 +18,7 @@ import { writeFileSync, mkdirSync, existsSync, readdirSync, readFileSync, rmSync
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export const BASE = process.env.AIRTABLE_BASE_ID || '';
 export const TABLES = ['Speakers', 'Schedule'];
@@ -221,7 +222,9 @@ export async function localizeImages(data, {
 }
 
 // Run only when invoked directly (not when imported by tests).
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Compare file URLs: a raw path differs from the URL when the folder has a
+// space in its name or on Windows, and then the script silently did nothing.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const token = process.env.AIRTABLE_TOKEN;
   const out = process.env.DATA_OUT || 'data.json';
   if (!token) {

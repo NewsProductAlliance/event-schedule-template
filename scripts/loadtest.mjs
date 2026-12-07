@@ -27,6 +27,7 @@
 // here: does a burst of attendees get served without errors?
 
 import { argv, exit, env } from 'node:process';
+import { pathToFileURL } from 'node:url';
 
 export const DEFAULT_PATHS = ['/', '/data.json'];
 // The hard gate is the error rate — that's what actually signals the server
@@ -100,7 +101,9 @@ export async function runLoad(base, { vus = 400, paths = DEFAULT_PATHS, fetchImp
 }
 
 // Run only when invoked directly (not when imported by tests).
-if (import.meta.url === `file://${argv[1]}`) {
+// Compare file URLs: a raw path differs from the URL when the folder has a
+// space in its name or on Windows, and then the script silently did nothing.
+if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
   const args = argv.slice(2);
   const base = args.find((a) => !a.startsWith('-')) || env.BASE_URL;
   if (!base) {
