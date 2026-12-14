@@ -175,7 +175,7 @@ If you find a bug or a security problem, you're still welcome to tell us: see [C
 
 ## Credits
 
-Built by the [News Product Alliance](https://newsproduct.org), a nonprofit that supports people who build news products, for its annual Summit.
+Built for the annual [NPA Summit](https://newsproduct.org/summit) by the [News Product Alliance](https://newsproduct.org/), a nonprofit that helps newsrooms understand what their audiences need and deliver it.
 
 Initial contributors:
 
